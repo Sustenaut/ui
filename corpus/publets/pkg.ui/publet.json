@@ -2,7 +2,7 @@
   "claims": {
     "identity": {
       "class": "archival",
-      "content": "ui 0.1.3 is released as v0.1.3 from commit 996f6b85adf82d9218b3baad718ce15785ec5985.",
+      "content": "ui 0.1.4 is released as v0.1.4 from commit 0167adef30f724fd3b52b9f150990fcc5f995e5d.",
       "data": {
         "columns": [
           {
@@ -27,25 +27,25 @@
         "rows": [
           [
             "ui",
-            "0.1.3",
+            "0.1.4",
             "",
             "",
-            "v0.1.3",
-            "996f6b85adf82d9218b3baad718ce15785ec5985"
+            "v0.1.4",
+            "0167adef30f724fd3b52b9f150990fcc5f995e5d"
           ]
         ]
       },
-      "scope": "the published release v0.1.3 of ui",
+      "scope": "the published release v0.1.4 of ui",
       "sources": [
         {
           "ref": "ui",
-          "revision": "996f6b85adf82d9218b3baad718ce15785ec5985"
+          "revision": "0167adef30f724fd3b52b9f150990fcc5f995e5d"
         }
       ]
     },
     "release": {
       "class": "archival",
-      "content": "ui 0.1.3 was released on 2026-11-19 from commit 996f6b85adf82d9218b3baad718ce15785ec5985 with these changes.",
+      "content": "ui 0.1.4 was released on 2026-12-09 from commit 0167adef30f724fd3b52b9f150990fcc5f995e5d with these changes.",
       "data": {
         "columns": [
           {
@@ -58,31 +58,27 @@
         "rows": [
           [
             "internal",
-            "pubkit is now pubrules: the repository runs on pubrules 0.43.0 (pubrules.json, ./pubrules, the managed workflows and test pins)"
-          ],
-          [
-            "internal",
-            "The suite's scenarios are Given/When/Then on pubtest's steps"
+            "Update npm packages within their ranges"
           ],
           [
             "added",
-            "Live run components for the convergence engine's run page: ModeSwitch, NeedRow (with NeedTable, StateBadge and StopLabel), MachineStrip, Journal, ConfirmByName and RunHeader"
+            "MembershipMatrix (who is in which group, pending changes linked, cells as toggles when the page allows) and PendingTag (a change waiting in review), for the team access page"
           ]
         ]
       },
       "depends": [
         "#identity"
       ],
-      "scope": "the published release v0.1.3 of ui",
+      "scope": "the published release v0.1.4 of ui",
       "sources": [
         {
           "ref": "ui",
-          "revision": "996f6b85adf82d9218b3baad718ce15785ec5985"
+          "revision": "0167adef30f724fd3b52b9f150990fcc5f995e5d"
         }
       ]
     }
   },
-  "created": "2026-11-19T00:00:00Z",
+  "created": "2026-12-09T00:00:00Z",
   "sections": [
     {
       "heading": "Identity",
