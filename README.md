@@ -95,7 +95,7 @@ are props with English defaults, which the page translates:
 - `UnlockList`'s `label` and `text`;
 - `MenuButton`'s and `RowActions`' `label` and `moreLabel`;
 - `ModeSwitch`'s `labels` and `legend`, `NeedRow`'s `stateLabel` and `stopLabel`, `StateBadge`'s and `StopLabel`'s `label`, `MachineStrip`'s `label`, `Journal`'s `title`, `ConfirmByName`'s `summary`, `prompt` and `action`, and `RunHeader`'s `unitLabel`;
-- `MembershipMatrix`'s `text`, `cellLabel`, `rowHeader` and `actionsHeader`, and `PendingTag`'s `newTabLabel`.
+- `MembershipMatrix`'s `text`, `cellLabel`, `newTabLabel`, `rowHeader` and `actionsHeader`, and `PendingTag`'s `newTabLabel`.
 
 `LocaleMenu` is the language switcher. It takes the languages (code, own
 name, flag image) and reports a choice; the app does the switching

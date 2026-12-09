@@ -15,8 +15,8 @@ Feature: Who is in which group
     Scenario: A waiting change links to where it waits
       Given a membership matrix of two people and three groups
       When it is drawn
-      Then the link "Adding" has "href" set to "https://github.com/o/state/pull/7"
-      And the link "Removing" has "href" set to "https://github.com/o/state/pull/8"
+      Then the link "Kaja in storage: Adding (opens in a new tab)" has "href" set to "https://github.com/o/state/pull/7"
+      And the link "Mart in docs-reviewers: Removing (opens in a new tab)" has "href" set to "https://github.com/o/state/pull/8"
 
     Scenario: Without onToggle the matrix only shows
       Given a membership matrix of two people and three groups, read only

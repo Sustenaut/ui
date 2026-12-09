@@ -38,8 +38,8 @@ export type MembershipText = {
 const look = {
   member: "bg-accent-soft font-bold text-ink",
   notMember: "bg-transparent font-normal text-muted",
-  adding: "border border-dashed border-warn bg-warn-soft font-bold text-warn",
-  removing: "border border-dashed border-warn bg-warn-soft font-normal text-warn line-through",
+  adding: "border-dashed border-warn bg-warn-soft font-bold text-warn",
+  removing: "border-dashed border-warn bg-warn-soft font-normal text-warn line-through",
 };
 
 function stateOf(cell: MembershipCell): keyof MembershipText {
@@ -52,7 +52,8 @@ function stateOf(cell: MembershipCell): keyof MembershipText {
  *  set). Each cell says member or not; a change waiting elsewhere shows dashed in the warn colour
  *  and links to where it waits. With `onToggle`, a cell that is neither fixed nor pending is a
  *  toggle button and tells the page what the person asked for; the page decides what happens.
- *  Scrolls sideways on a phone instead of squeezing. */
+ *  A row without a column's key is not a member and, with `onToggle`, gets a toggle: pass `fixed`
+ *  for a column that doesn't apply to a row. Scrolls sideways on a phone instead of squeezing. */
 export function MembershipMatrix({
   columns,
   rows,
@@ -62,6 +63,7 @@ export function MembershipMatrix({
   onToggle,
   text = { member: "Member", notMember: "—", adding: "Adding", removing: "Removing" },
   cellLabel = (row, column) => `${row} in ${column}`,
+  newTabLabel = "opens in a new tab",
 }: {
   columns: { key: string; header: string; note?: ReactNode }[];
   rows: MembershipRow[];
@@ -75,6 +77,8 @@ export function MembershipMatrix({
   text?: MembershipText;
   /** A cell button's name, for translation; "{row} in {column}" by default. */
   cellLabel?: (row: string, column: string) => string;
+  /** Said after a pending cell's link, which opens in a new tab. */
+  newTabLabel?: string;
 }) {
   const withActions = rows.some((r) => r.actions !== undefined);
   return (
@@ -113,7 +117,7 @@ export function MembershipMatrix({
                 const cell = r.cells[c.key] ?? { member: false };
                 const state = stateOf(cell);
                 const pill = cn(
-                  "inline-flex min-h-11 min-w-20 items-center justify-center rounded-full px-2.5 whitespace-nowrap",
+                  "inline-flex min-h-11 min-w-20 items-center justify-center rounded-full border border-transparent px-2.5 whitespace-nowrap",
                   look[state],
                 );
                 const words = text[state];
@@ -121,9 +125,14 @@ export function MembershipMatrix({
                 let content: ReactNode;
                 if (cell.pending && cell.href) {
                   content = (
-                    <a href={cell.href} target="_blank" rel="noreferrer" className={cn(pill, "no-underline", focus)}>
+                    <a
+                      href={cell.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${cellLabel(r.name, c.header)}: ${words} (${newTabLabel})`}
+                      className={cn(pill, "no-underline", focus)}
+                    >
                       {words}
-                      {tip}
                     </a>
                   );
                 } else if (onToggle && !cell.fixed && !cell.pending) {
@@ -133,7 +142,7 @@ export function MembershipMatrix({
                       aria-pressed={cell.member}
                       aria-label={cellLabel(r.name, c.header)}
                       onClick={() => onToggle(r.key, c.key, !cell.member)}
-                      className={cn(pill, "cursor-pointer hover:border hover:border-primary", focus)}
+                      className={cn(pill, "cursor-pointer hover:border-primary", focus)}
                     >
                       {words}
                     </button>
