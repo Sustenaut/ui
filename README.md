@@ -75,6 +75,8 @@ https://plan.sustenaut.eu/components, or locally after `make planning` in busine
 | `Journal` | A run's journal, newest last, in monospace: time · need · from → to · actor |
 | `ConfirmByName` | "Cancel anyway" for a need that must finish: a warning and a field; the button stays disabled until the need's name is typed, and Enter submits nothing |
 | `StateBadge`, `StopLabel` | A need's state, and how a Stop treats it, as labels |
+| `MembershipMatrix` | Who is in which group: a row each (a person), a column per group (a permission set); each cell member or not, a change waiting elsewhere dashed in the warn colour and linked; with `onToggle`, cells that are neither `fixed` nor pending are toggle buttons that tell the page what was asked; an actions column when a row has actions |
+| `PendingTag` | A change waiting elsewhere (a pull request in review) as a warn-coloured tag linking to it, opening in a new tab |
 | `Form`, `TextField`, `ChoiceField` | Bindings for [react-hook-form](https://react-hook-form.com/): a form, a text input or area, and a `ChoiceGroup` wired to its fields, showing their errors |
 
 ## Text and languages
@@ -92,7 +94,8 @@ are props with English defaults, which the page translates:
 - `DeviceList`'s `headers`;
 - `UnlockList`'s `label` and `text`;
 - `MenuButton`'s and `RowActions`' `label` and `moreLabel`;
-- `ModeSwitch`'s `labels` and `legend`, `NeedRow`'s `stateLabel` and `stopLabel`, `StateBadge`'s and `StopLabel`'s `label`, `MachineStrip`'s `label`, `Journal`'s `title`, `ConfirmByName`'s `summary`, `prompt` and `action`, and `RunHeader`'s `unitLabel`.
+- `ModeSwitch`'s `labels` and `legend`, `NeedRow`'s `stateLabel` and `stopLabel`, `StateBadge`'s and `StopLabel`'s `label`, `MachineStrip`'s `label`, `Journal`'s `title`, `ConfirmByName`'s `summary`, `prompt` and `action`, and `RunHeader`'s `unitLabel`;
+- `MembershipMatrix`'s `text`, `cellLabel`, `rowHeader` and `actionsHeader`, and `PendingTag`'s `newTabLabel`.
 
 `LocaleMenu` is the language switcher. It takes the languages (code, own
 name, flag image) and reports a choice; the app does the switching

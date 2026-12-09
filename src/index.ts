@@ -58,3 +58,6 @@ export {
   StopLabel,
 } from "./components/LiveRun";
 export type { JournalEntry, NeedMode, NeedState, RunAction, StopClass } from "./components/LiveRun";
+// Who is in which group, and changes waiting for review.
+export { MembershipMatrix, PendingTag } from "./components/Membership";
+export type { MembershipCell, MembershipRow, MembershipText } from "./components/Membership";
