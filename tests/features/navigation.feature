@@ -117,6 +117,7 @@ Feature: Pages with levels, long lists and questions to confirm
 
     Scenario: Every vector's address gives its slug and every form of it reads back
       Given the slug vectors
+      When each vector is read through slugOf and emailOf
       Then each address gives its slug
       And each slug and each other form reads back as its address
       And no "none" entry names an address

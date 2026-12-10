@@ -100,13 +100,23 @@ import { begin, find, type DomWorld } from "./dom.steps";
   Given("the slug vectors", () => {
     expect(vectors.pairs.length).toBeGreaterThan(0);
   });
-  Then("each address gives its slug", () => {
-    for (const v of vectors.pairs) expect(slugOf(v.email), v.email).toBe(v.slug);
+  When(
+    "each vector is read through slugOf and emailOf",
+    (world: { slugs: Map<string, string>; emails: Map<string, string | null> }) => {
+      world.slugs = new Map(vectors.pairs.map((v) => [v.email, slugOf(v.email)]));
+      world.emails = new Map(
+        [...vectors.pairs.flatMap((v) => [v.slug, ...v.also]), ...vectors.none].map((form) => [form, emailOf(form)]),
+      );
+    },
+  );
+  Then("each address gives its slug", (world: { slugs: Map<string, string> }) => {
+    for (const v of vectors.pairs) expect(world.slugs.get(v.email), v.email).toBe(v.slug);
   });
-  Then("each slug and each other form reads back as its address", () => {
-    for (const v of vectors.pairs) for (const form of [v.slug, ...v.also]) expect(emailOf(form), form).toBe(v.email);
+  Then("each slug and each other form reads back as its address", (world: { emails: Map<string, string | null> }) => {
+    for (const v of vectors.pairs)
+      for (const form of [v.slug, ...v.also]) expect(world.emails.get(form), form).toBe(v.email);
   });
-  Then('no "none" entry names an address', () => {
-    for (const form of vectors.none) expect(emailOf(form), form).toBeNull();
+  Then('no "none" entry names an address', (world: { emails: Map<string, string | null> }) => {
+    for (const form of vectors.none) expect(world.emails.get(form), form).toBeNull();
   });
 }
