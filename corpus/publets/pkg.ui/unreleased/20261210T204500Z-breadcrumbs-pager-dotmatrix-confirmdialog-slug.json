@@ -1,0 +1,4 @@
+{
+  "category": "added",
+  "change": "Breadcrumbs, Pager, DotMatrix (who is in which group as dots, each row a link), ConfirmDialog, disabled tabs with a reason, and the person slug (slugOf, emailOf, shared test vectors) for the team access redesign"
+}

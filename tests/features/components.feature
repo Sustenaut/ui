@@ -390,6 +390,35 @@ Feature: Sustenaut's React components, drawn in jsdom
         | ArrowRight ArrowRight ArrowLeft Home ArrowLeft                         | c   | three |
         | ArrowRight ArrowRight ArrowLeft Home ArrowLeft End ArrowRight x        | a   | one   |
 
+  Rule: Tabs with a disabled tab
+
+    Background:
+      Given a Tabs with:
+        """
+        {
+          "label": "Parts",
+          "value": "a",
+          "tabs": [
+            {"id": "a", "label": "First", "content": "one"},
+            {"id": "b", "label": "Second", "content": "two", "disabled": true, "tip": "Needs edit rights"},
+            {"id": "c", "label": "Third", "content": "three"}
+          ]
+        }
+        """
+
+    Scenario: A disabled tab says why and doesn't open
+      When it is drawn
+      Then the tab "Second: Needs edit rights" has "aria-disabled" set to "true"
+      And the tab "Second: Needs edit rights" has "title" set to "Needs edit rights"
+      When the person clicks the tab "Second: Needs edit rights", which the page is not told of
+      Then the tabpanel reads "one"
+
+    Scenario: The keys skip a disabled tab
+      When it is drawn
+      And the person presses "ArrowRight" on the tab "First"
+      Then the result is "c"
+      And the tab "Third" is focused
+
   Rule: Tabs without a known value
 
     Scenario: Tabs opens the first tab when the value names none
@@ -399,3 +428,12 @@ Feature: Sustenaut's React components, drawn in jsdom
         """
       When it is drawn
       Then the tabpanel reads "one"
+
+    Scenario: Left from the first open tab wraps past a disabled last tab
+      Given a Tabs with:
+        """
+        {"value": "b", "tabs": [{"id": "a", "label": "First", "content": "one"}, {"id": "b", "label": "Second", "content": "two"}, {"id": "z", "label": "Last", "content": "z", "disabled": true}]}
+        """
+      When it is drawn
+      And the person presses "Home ArrowLeft" on the tab "Second"
+      Then the result is "b"

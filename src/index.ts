@@ -61,3 +61,11 @@ export type { JournalEntry, NeedMode, NeedState, RunAction, StopClass } from "./
 // Who is in which group, and changes waiting for review.
 export { MembershipMatrix, PendingTag } from "./components/Membership";
 export type { MembershipCell, MembershipRow, MembershipText } from "./components/Membership";
+// Pages with levels, long lists and questions to confirm; the team access page's matrix.
+export { Breadcrumbs, Pager } from "./components/Navigation";
+export type { Crumb } from "./components/Navigation";
+export { DotMatrix } from "./components/DotMatrix";
+export type { DotRow } from "./components/DotMatrix";
+export { ConfirmDialog } from "./components/Dialog";
+// A person's address as a path segment, and back (vectors in slug-vectors.json, shared with the engine).
+export { emailOf, slugOf } from "./slug";
