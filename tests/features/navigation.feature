@@ -80,6 +80,14 @@ Feature: Pages with levels, long lists and questions to confirm
       When the person clicks the button "Confirm and apply"
       Then the result is "confirmed"
 
+    Scenario: Tab keeps the focus inside the dialog
+      Given a confirm dialog "Save these changes?" that is open
+      When it is drawn
+      And the person presses Tab on the dialog "Save these changes?"
+      Then the button "Cancel" is focused
+      When the person presses Shift+Tab on the dialog "Save these changes?"
+      Then the button "Confirm and apply" is focused
+
     Scenario: Cancel closes it
       Given a confirm dialog "Save these changes?" that is open
       When it is drawn

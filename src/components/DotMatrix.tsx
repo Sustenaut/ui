@@ -85,11 +85,7 @@ export function DotMatrix({
                   {r.detail && <span className="block text-xs text-muted">{r.detail}</span>}
                 </th>
                 {columns.map((c) => (
-                  <td
-                    key={c.key}
-                    className="px-0.5 py-1 text-center"
-                    title={inside.has(c.key) ? (c.title ?? c.header) : undefined}
-                  >
+                  <td key={c.key} className="px-0.5 py-1 text-center">
                     {inside.has(c.key) && (
                       <span
                         role="img"

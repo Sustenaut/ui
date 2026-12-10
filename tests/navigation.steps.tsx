@@ -86,6 +86,13 @@ import { begin, find, type DomWorld } from "./dom.steps";
       }),
   );
 
+  When(
+    /^the person presses (Shift\+)?Tab on the dialog "([^"]*)"$/,
+    (world: DomWorld, shift: string | undefined, name: string) => {
+      fireEvent.keyDown(find(world, "dialog", name), { key: "Tab", shiftKey: Boolean(shift) });
+    },
+  );
+
   Then("the result is {int}", (world: DomWorld, n: number) => {
     expect(world.reports.at(-1)).toBe(n);
   });
