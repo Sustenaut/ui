@@ -2,7 +2,7 @@
   "claims": {
     "identity": {
       "class": "archival",
-      "content": "ui 0.1.4 is released as v0.1.4 from commit 0167adef30f724fd3b52b9f150990fcc5f995e5d.",
+      "content": "ui 0.1.5 is released as v0.1.5 from commit 6598a85c69285c02b37b098bd465a7370e294c61.",
       "data": {
         "columns": [
           {
@@ -27,25 +27,25 @@
         "rows": [
           [
             "ui",
-            "0.1.4",
+            "0.1.5",
             "",
             "",
-            "v0.1.4",
-            "0167adef30f724fd3b52b9f150990fcc5f995e5d"
+            "v0.1.5",
+            "6598a85c69285c02b37b098bd465a7370e294c61"
           ]
         ]
       },
-      "scope": "the published release v0.1.4 of ui",
+      "scope": "the published release v0.1.5 of ui",
       "sources": [
         {
           "ref": "ui",
-          "revision": "0167adef30f724fd3b52b9f150990fcc5f995e5d"
+          "revision": "6598a85c69285c02b37b098bd465a7370e294c61"
         }
       ]
     },
     "release": {
       "class": "archival",
-      "content": "ui 0.1.4 was released on 2026-12-09 from commit 0167adef30f724fd3b52b9f150990fcc5f995e5d with these changes.",
+      "content": "ui 0.1.5 was released on 2026-12-11 from commit 6598a85c69285c02b37b098bd465a7370e294c61 with these changes.",
       "data": {
         "columns": [
           {
@@ -62,23 +62,23 @@
           ],
           [
             "added",
-            "MembershipMatrix (who is in which group, pending changes linked, cells as toggles when the page allows) and PendingTag (a change waiting in review), for the team access page"
+            "Breadcrumbs, Pager, DotMatrix (who is in which group as dots, each row a link), ConfirmDialog, disabled tabs with a reason, and the person slug (slugOf, emailOf, shared test vectors) for the team access redesign"
           ]
         ]
       },
       "depends": [
         "#identity"
       ],
-      "scope": "the published release v0.1.4 of ui",
+      "scope": "the published release v0.1.5 of ui",
       "sources": [
         {
           "ref": "ui",
-          "revision": "0167adef30f724fd3b52b9f150990fcc5f995e5d"
+          "revision": "6598a85c69285c02b37b098bd465a7370e294c61"
         }
       ]
     }
   },
-  "created": "2026-12-09T00:00:00Z",
+  "created": "2026-12-11T00:00:00Z",
   "sections": [
     {
       "heading": "Identity",
