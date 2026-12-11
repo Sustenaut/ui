@@ -3,8 +3,8 @@
   "corpus": {
     "domain": "pub:sha2-256:t2wyrguaqhd5p7iq6p6olittcaili7iklerofxvpdtwso2ofioua",
     "generation": {
-      "cid": "pub:sha2-256:fo4e5jtofdy3kx2rym4sqrnnqqo6v73mqcx26c2kdcfyihpbsdgq",
-      "index": 3
+      "cid": "pub:sha2-256:zhgzccz42osuuvz5ectof5zcnix6zl4xmimldazcapleoo6yucqq",
+      "index": 4
     },
     "imports": {},
     "key": "pub:sha2-256:tr3cgbtwuwsj5ppkg5lisgzt6qji2ftj7vymyahzi5hjpstfsw5q",
@@ -18,8 +18,8 @@
     ]
   },
   "publets": [
-    {"slug": "pkg.ui", "kind": "doc", "tag": "PKG-SUSTUI-11-2026", "source": "publets/pkg.ui", "cid": "pub:sha2-256:qervvtkoeg3apg7ltj4rqlxjbe7x6zjzrdehgy4xdd3f7akxcssq", "genesis": "pub:sha2-256:crbgu42x2pc7ylosdhg6hruxegh4hdcc5nthnzotsctv4rvkugkq", "deps": ["pkg.ui#identity", "pkg.ui#release"]},
-    {"slug": "pkg.ui#identity", "kind": "claim", "source": "publets/pkg.ui", "cid": "pub:sha2-256:e6g42mbvxu4wo5jrnziph5bybvmbekcxztg2nywvvse6fpnraaya", "genesis": "pub:sha2-256:sskrf3ejkfcphfjg5jryeqzkm7qiiairy5wfz4mutjxd2ric7gfq", "deps": []},
-    {"slug": "pkg.ui#release", "kind": "claim", "source": "publets/pkg.ui", "cid": "pub:sha2-256:d3kd4zg65ggrc2oypirqp4jioahif5ab7ws7coae2fcanpl6vslq", "genesis": "pub:sha2-256:3kgxxgbvkkndsm2kmoilonasxn6ti27sydodrdumdf7vfxsm6oqa", "deps": ["pkg.ui#identity"]}
+    {"slug": "pkg.ui", "kind": "doc", "tag": "PKG-SUSTUI-11-2026", "source": "publets/pkg.ui", "cid": "pub:sha2-256:5jlndsqhkkjdmc6ghn4bmfkommlavqwrtngibah7bqppfn2jqieq", "genesis": "pub:sha2-256:crbgu42x2pc7ylosdhg6hruxegh4hdcc5nthnzotsctv4rvkugkq", "deps": ["pkg.ui#identity", "pkg.ui#release"]},
+    {"slug": "pkg.ui#identity", "kind": "claim", "source": "publets/pkg.ui", "cid": "pub:sha2-256:qferyqcb563kb5skz5ur6duhcf3omj2mjp5z3542vxfsxwupirkq", "genesis": "pub:sha2-256:sskrf3ejkfcphfjg5jryeqzkm7qiiairy5wfz4mutjxd2ric7gfq", "deps": []},
+    {"slug": "pkg.ui#release", "kind": "claim", "source": "publets/pkg.ui", "cid": "pub:sha2-256:qh6n2stzzpepg7pdmmfjf3yh4ehd2vrhotcwu22j2g7rckcwvx7a", "genesis": "pub:sha2-256:3kgxxgbvkkndsm2kmoilonasxn6ti27sydodrdumdf7vfxsm6oqa", "deps": ["pkg.ui#identity"]}
   ]
 }
