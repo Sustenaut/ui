@@ -1,10 +1,12 @@
 import { useId, useRef, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "../cn";
 
-export type Tab = { id: string; label: ReactNode; content: ReactNode };
+/** One tab. A `disabled` tab shows but can't be opened; `tip` says why, on hover and to a screen reader. */
+export type Tab = { id: string; label: ReactNode; content: ReactNode; disabled?: boolean; tip?: string };
 
 /** Content in tabs: one panel at a time, picked from a row of tabs. The arrow keys, Home and End move between
- *  tabs. The page keeps which tab is open (`value`) and hears of a change (`onChange`). */
+ *  tabs, skipping disabled ones. The page keeps which tab is open (`value`) and hears of a change
+ *  (`onChange`). A tab's content is drawn only while it is open, so a page can load it then. */
 export function Tabs({
   label,
   tabs,
@@ -23,13 +25,15 @@ export function Tabs({
     0,
     tabs.findIndex((t) => t.id === value),
   );
+  const enabled = tabs.map((t, i) => (t.disabled ? -1 : i)).filter((i) => i >= 0);
   const move = (e: KeyboardEvent) => {
-    const last = tabs.length - 1;
-    const targets: Record<string, number> = {
-      ArrowRight: current === last ? 0 : current + 1,
-      ArrowLeft: current === 0 ? last : current - 1,
-      Home: 0,
-      End: last,
+    const at = enabled.indexOf(current);
+    const last = enabled.length - 1;
+    const targets: Record<string, number | undefined> = {
+      ArrowRight: enabled[at === last ? 0 : at + 1],
+      ArrowLeft: enabled[at <= 0 ? last : at - 1],
+      Home: enabled[0],
+      End: enabled[last],
     };
     const next = Object.hasOwn(targets, e.key) ? targets[e.key] : undefined;
     if (next === undefined) return;
@@ -59,15 +63,21 @@ export function Tabs({
               id={`${id}-tab-${i}`}
               aria-selected={selected}
               aria-controls={`${id}-panel`}
+              aria-disabled={t.disabled || undefined}
+              title={t.tip}
               tabIndex={selected ? 0 : -1}
-              onClick={() => onChange(t.id)}
+              onClick={() => {
+                if (!t.disabled) onChange(t.id);
+              }}
               className={cn(
                 "-mb-px min-h-11 cursor-pointer border-0 border-b-3 bg-transparent px-3.5 font-bold whitespace-nowrap",
-                selected ? "border-primary text-ink" : "border-transparent text-muted hover:text-ink",
+                selected ? "border-primary text-ink" : "border-transparent text-muted",
+                t.disabled ? "cursor-not-allowed opacity-55" : !selected && "hover:text-ink",
                 "focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-accent",
               )}
             >
               {t.label}
+              {t.tip && <span className="sr-only">: {t.tip}</span>}
             </button>
           );
         })}
