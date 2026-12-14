@@ -437,3 +437,15 @@ Feature: Sustenaut's React components, drawn in jsdom
       When it is drawn
       And the person presses "Home ArrowLeft" on the tab "Second"
       Then the result is "b"
+
+  Rule: Tabs drawn as tabs, with icons
+
+    Scenario: A tab's icon goes before its label and the row never scrolls up and down
+      Given a Tabs with:
+        """
+        {"label": "Team access", "value": "a", "tabs": [{"id": "a", "label": "Team", "content": "one"}, {"id": "d", "label": "Danger zone", "content": "risky", "icon": "warning"}]}
+        """
+      When it is drawn
+      Then the tab "Danger zone" holds 1 element matching "svg[data-icon=warning].text-seed"
+      And the tab "Team" holds 0 elements matching "svg"
+      And the tablist "Team access" has "className" set to "flex gap-1 overflow-x-auto overflow-y-hidden border-b border-rule"

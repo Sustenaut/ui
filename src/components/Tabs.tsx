@@ -1,10 +1,20 @@
 import { useId, useRef, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "../cn";
 
-/** One tab. A `disabled` tab shows but can't be opened; `tip` says why, on hover and to a screen reader. */
-export type Tab = { id: string; label: ReactNode; content: ReactNode; disabled?: boolean; tip?: string };
+/** One tab. A `disabled` tab shows but can't be opened; `tip` says why, on hover and to a screen reader.
+ *  `icon` goes before the label (e.g. WarningIcon on a tab of risky actions), so the same kind of tab
+ *  looks the same across the app; it is decoration: the label names the tab. */
+export type Tab = {
+  id: string;
+  label: ReactNode;
+  content: ReactNode;
+  disabled?: boolean;
+  tip?: string;
+  icon?: ReactNode;
+};
 
-/** Content in tabs: one panel at a time, picked from a row of tabs. The arrow keys, Home and End move between
+/** Content in tabs: one panel at a time, picked from a row of tabs, drawn as tabs (a line under the
+ *  row, the open tab underlined), not as buttons. The arrow keys, Home and End move between
  *  tabs, skipping disabled ones. The page keeps which tab is open (`value`) and hears of a change
  *  (`onChange`). A tab's content is drawn only while it is open, so a page can load it then. */
 export function Tabs({
@@ -48,7 +58,7 @@ export function Tabs({
         role="tablist"
         aria-label={label}
         onKeyDown={move}
-        className="flex gap-1 overflow-x-auto border-b border-rule"
+        className="flex gap-1 overflow-x-auto overflow-y-hidden border-b border-rule"
       >
         {tabs.map((t, i) => {
           const selected = i === current;
@@ -70,12 +80,17 @@ export function Tabs({
                 if (!t.disabled) onChange(t.id);
               }}
               className={cn(
-                "-mb-px min-h-11 cursor-pointer border-0 border-b-3 bg-transparent px-3.5 font-bold whitespace-nowrap",
+                "inline-flex min-h-control cursor-pointer items-center gap-2 rounded-none border-0 border-b-3 bg-transparent px-3.5 font-bold whitespace-nowrap",
                 selected ? "border-primary text-ink" : "border-transparent text-muted",
                 t.disabled ? "cursor-not-allowed opacity-55" : !selected && "hover:text-ink",
                 "focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-accent",
               )}
             >
+              {t.icon && (
+                <span aria-hidden="true" className="inline-flex">
+                  {t.icon}
+                </span>
+              )}
               {t.label}
               {t.tip && <span className="sr-only">: {t.tip}</span>}
             </button>

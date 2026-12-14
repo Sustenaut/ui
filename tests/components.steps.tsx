@@ -10,6 +10,7 @@ import {
   RangeField,
   TableField,
   Tabs,
+  WarningIcon,
   type TableFieldColumn,
 } from "../src";
 import { begin, type DomWorld } from "./dom.steps";
@@ -52,7 +53,11 @@ type ComponentWorld = DomWorld & { props?: Props };
     begin(world);
     const props = JSON.parse(json) as Props;
     if (name === "Tabs") {
-      props.tabs = (props.tabs as Props[]).map((t) => ({ ...t, content: <p>{t.content as string}</p> }));
+      props.tabs = (props.tabs as Props[]).map((t) => ({
+        ...t,
+        content: <p>{t.content as string}</p>,
+        icon: t.icon === "warning" ? <WarningIcon /> : undefined,
+      }));
     }
     world.props = props;
     world.elements.push(

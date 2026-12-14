@@ -21,6 +21,8 @@ export type { DateRange } from "./components/Inputs";
 export { CellInput, TableField } from "./components/TableField";
 export type { CellChoice, CellType, TableFieldColumn, TableRow } from "./components/TableField";
 export { Tabs } from "./components/Tabs";
+export { HelpTip, WarningIcon } from "./components/Icons";
+export { FilterBar, FilterMenu } from "./components/Filters";
 export type { Tab } from "./components/Tabs";
 export { Distribution } from "./components/Distribution";
 export { Presence } from "./components/Presence";

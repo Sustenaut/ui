@@ -53,8 +53,16 @@ Feature: Pages with levels, long lists and questions to confirm
       When it is drawn
       Then the element "tbody tr:first-child" holds 2 elements of the role "img"
       And there is a img "in storage-readers"
-      And the element "tbody tr:last-child" holds 1 element of the role "img"
+      And the element "tbody tr:last-child" holds 1 element matching "span.bg-primary"
       And the columnheader "docs-reviewers" has "title" set to "docs-reviewers: storage, review"
+
+    Scenario: A ring where a person has a group another way, never over a dot, and names that lean
+      Given a dot matrix of two people and three groups
+      When it is drawn
+      Then the element "tbody tr:last-child" holds 1 element matching "[data-ring]"
+      And there is a img "has storage-readers another way"
+      And the element "tbody tr:last-child" holds 2 elements of the role "img"
+      And the columnheader "operators" holds 1 element matching "span.-rotate-45"
 
     Scenario: The whole row is a link to the person's page
       Given a dot matrix of two people and three groups

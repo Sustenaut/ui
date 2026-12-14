@@ -1,9 +1,11 @@
 import { cloneElement, useId, type ReactElement, type ReactNode } from "react";
 import { cn } from "../cn";
+import { HelpTip } from "./Icons";
 
-/** The look of a text input, text area or select; Field gives it to its child. */
+/** The look of a text input, text area or select; Field gives it to its child. At least the shared
+ *  control height (`min-h-control`), so inputs, selects and buttons in a row line up. */
 export const inputClass =
-  "w-full rounded-control border border-rule-strong bg-ground px-3 py-2.5 text-ink focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-accent aria-invalid:border-bad";
+  "min-h-control w-full rounded-control border border-rule-strong bg-ground px-3 py-2 text-ink focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-accent aria-invalid:border-bad";
 
 /** A group of related inputs with a heading (a fieldset with its legend). */
 export function FormSection({ legend, hint, children }: { legend: ReactNode; hint?: ReactNode; children: ReactNode }) {
@@ -16,15 +18,19 @@ export function FormSection({ legend, hint, children }: { legend: ReactNode; hin
   );
 }
 
-/** One labelled input. Pass the input element as the child; its label, hint, error and look are wired to it. */
+/** One labelled input. Pass the input element as the child; its label, hint, error and look are wired to it.
+ *  `help` puts a help mark after the label, its text shown on hover or focus (for what a hint line
+ *  would crowd). */
 export function Field({
   label,
   hint,
+  help,
   error,
   children,
 }: {
   label: ReactNode;
   hint?: ReactNode;
+  help?: ReactNode;
   error?: ReactNode;
   children: ReactElement<{ id?: string; className?: string; "aria-describedby"?: string; "aria-invalid"?: boolean }>;
 }) {
@@ -33,9 +39,18 @@ export function Field({
   const errorId = error ? `${id}-error` : undefined;
   return (
     <div className="flex flex-col gap-1.5">
-      <label className="font-bold" htmlFor={id}>
-        {label}
-      </label>
+      {help ? (
+        <span className="flex items-center gap-1.5">
+          <label className="font-bold" htmlFor={id}>
+            {label}
+          </label>
+          <HelpTip label={typeof label === "string" ? label : "this field"}>{help}</HelpTip>
+        </span>
+      ) : (
+        <label className="font-bold" htmlFor={id}>
+          {label}
+        </label>
+      )}
       {cloneElement(children, {
         id,
         className: cn(inputClass, children.props.className),

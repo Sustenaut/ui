@@ -43,6 +43,7 @@ import { begin, find, type DomWorld } from "./dom.steps";
       tags: <span>Controller</span>,
       detail: "Since 2026",
       dots: ["ops"],
+      rings: ["storage", "ops"],
     },
   ];
 

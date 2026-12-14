@@ -33,7 +33,7 @@ export function SideNav({ sections, label = "Main" }: { sections: NavSection[]; 
               href={i.href}
               aria-current={i.current ? "page" : undefined}
               className={cn(
-                "flex min-h-11 items-center justify-between gap-3 rounded-control px-3 no-underline",
+                "flex min-h-control items-center justify-between gap-3 rounded-control px-3 no-underline",
                 i.indent && "pl-7",
                 i.current ? "bg-accent-soft font-bold text-ink" : i.action ? "font-semibold text-link" : "text-ink",
                 "hover:bg-sunken focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent",

@@ -181,10 +181,10 @@ function Switch({
   });
 
   Then("the {word} {string} is at least 44 px tall", (world: DomWorld, kind: string, name: string) => {
-    // min-h-11 is 2.75rem: 44 px at the root's 16 px.
+    // min-h-control (or h-control) is the theme's --spacing-control, 2.75rem: 44 px at the root's 16 px.
     const el = find(world, kind, name);
     const target = el.tagName === "INPUT" && el.getAttribute("type") === "radio" ? el.closest("label")! : el;
-    expect(target.className).toMatch(/\bmin-h-11\b/);
+    expect(target.className).toMatch(/\b(min-)?h-control\b/);
   });
 
   Then("the current state of {string} is {string}", (_w, need: string, state: string) => {
