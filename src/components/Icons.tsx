@@ -55,7 +55,7 @@ export function HelpTip({ label, children }: { label: string; children: ReactNod
       <span
         role="tooltip"
         id={id}
-        className="invisible absolute top-full left-1/2 z-20 mt-1 w-64 -translate-x-1/2 rounded-control border border-rule bg-surface px-3 py-2 text-sm font-normal text-ink shadow-lg group-focus-within:visible group-hover:visible"
+        className="invisible absolute top-full left-0 z-20 mt-1 w-64 rounded-control border border-rule bg-surface px-3 py-2 text-sm font-normal text-ink shadow-lg group-focus-within:visible group-hover:visible sm:left-1/2 sm:-translate-x-1/2"
       >
         {children}
       </span>
