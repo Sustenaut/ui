@@ -2,7 +2,7 @@
   "claims": {
     "identity": {
       "class": "archival",
-      "content": "ui 0.1.5 is released as v0.1.5 from commit 6598a85c69285c02b37b098bd465a7370e294c61.",
+      "content": "ui 0.1.6 is released as v0.1.6 from commit 090480fc0087a30e2945e8610503b3da646ab534.",
       "data": {
         "columns": [
           {
@@ -27,25 +27,25 @@
         "rows": [
           [
             "ui",
-            "0.1.5",
+            "0.1.6",
             "",
             "",
-            "v0.1.5",
-            "6598a85c69285c02b37b098bd465a7370e294c61"
+            "v0.1.6",
+            "090480fc0087a30e2945e8610503b3da646ab534"
           ]
         ]
       },
-      "scope": "the published release v0.1.5 of ui",
+      "scope": "the published release v0.1.6 of ui",
       "sources": [
         {
           "ref": "ui",
-          "revision": "6598a85c69285c02b37b098bd465a7370e294c61"
+          "revision": "090480fc0087a30e2945e8610503b3da646ab534"
         }
       ]
     },
     "release": {
       "class": "archival",
-      "content": "ui 0.1.5 was released on 2026-12-11 from commit 6598a85c69285c02b37b098bd465a7370e294c61 with these changes.",
+      "content": "ui 0.1.6 was released on 2026-12-14 from commit 090480fc0087a30e2945e8610503b3da646ab534 with these changes.",
       "data": {
         "columns": [
           {
@@ -62,23 +62,23 @@
           ],
           [
             "added",
-            "Breadcrumbs, Pager, DotMatrix (who is in which group as dots, each row a link), ConfirmDialog, disabled tabs with a reason, and the person slug (slugOf, emailOf, shared test vectors) for the team access redesign"
+            "One control height (--spacing-control: h-control, min-h-control) for inputs, selects, buttons and tabs; FilterBar (a filter row with a test id) and FilterMenu; tab icons; WarningIcon and HelpTip, and Field help; DotMatrix set names at 45 degrees and rings where a row has a group another way; the tab row no longer shows a vertical scrollbar"
           ]
         ]
       },
       "depends": [
         "#identity"
       ],
-      "scope": "the published release v0.1.5 of ui",
+      "scope": "the published release v0.1.6 of ui",
       "sources": [
         {
           "ref": "ui",
-          "revision": "6598a85c69285c02b37b098bd465a7370e294c61"
+          "revision": "090480fc0087a30e2945e8610503b3da646ab534"
         }
       ]
     }
   },
-  "created": "2026-12-11T00:00:00Z",
+  "created": "2026-12-14T00:00:00Z",
   "sections": [
     {
       "heading": "Identity",
