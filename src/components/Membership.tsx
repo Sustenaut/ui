@@ -117,7 +117,7 @@ export function MembershipMatrix({
                 const cell = r.cells[c.key] ?? { member: false };
                 const state = stateOf(cell);
                 const pill = cn(
-                  "inline-flex min-h-11 min-w-20 items-center justify-center rounded-full border border-transparent px-2.5 whitespace-nowrap",
+                  "inline-flex min-h-control min-w-20 items-center justify-center rounded-full border border-transparent px-2.5 whitespace-nowrap",
                   look[state],
                 );
                 const words = text[state];

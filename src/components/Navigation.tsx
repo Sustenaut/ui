@@ -57,7 +57,7 @@ export function Pager({
   text?: { previous: string; next: string; of: (page: number, pages: number) => string };
 }) {
   const button = cn(
-    "inline-flex min-h-11 cursor-pointer items-center rounded-control border border-rule-strong bg-surface px-3.5 font-bold text-ink hover:enabled:border-primary disabled:cursor-default disabled:opacity-55",
+    "inline-flex min-h-control cursor-pointer items-center rounded-control border border-rule-strong bg-surface px-3.5 font-bold text-ink hover:enabled:border-primary disabled:cursor-default disabled:opacity-55",
     focus,
   );
   return (

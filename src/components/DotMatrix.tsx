@@ -12,10 +12,14 @@ export type DotRow = {
   href: string;
   /** The columns the row has a dot in. */
   dots: string[];
+  /** The columns the row has another way (e.g. a controller, who has every set's permissions without
+   *  being in the set): a hollow ring, so a dot always means "is in it". */
+  rings?: string[];
 };
 
 /** Who is in which group, at a glance: one row each, one narrow column per group, a dot where the
- *  row is in it. Column names stand on end, with the full name (`title`) on hover. A whole row is
+ *  row is in it, a ring where it has the group another way. Column names lean at 45 degrees, which
+ *  keeps the columns narrow and reads more easily than names on end; the full name (`title`) on hover. A whole row is
  *  its link, and a pencil shows at its end on hover or focus. Changing happens on the row's page. */
 export function DotMatrix({
   columns,
@@ -24,6 +28,7 @@ export function DotMatrix({
   rowHeader = "Person",
   empty = "Nobody matches.",
   inLabel = (column) => `in ${column}`,
+  ringLabel = (column) => `has ${column} another way`,
   editLabel = "Edit",
 }: {
   columns: { key: string; header: string; title?: string }[];
@@ -34,13 +39,15 @@ export function DotMatrix({
   empty?: ReactNode;
   /** A dot's words for a screen reader; "in {column}" by default. */
   inLabel?: (column: string) => string;
+  /** A ring's words for a screen reader; "has {column} another way" by default. */
+  ringLabel?: (column: string) => string;
   /** The pencil's hint, shown beside it. */
   editLabel?: string;
 }) {
   if (rows.length === 0) return <p className="m-0 text-muted">{empty}</p>;
   return (
     <div className="overflow-x-auto rounded-panel border border-rule bg-surface">
-      <table className="w-full border-collapse text-sm">
+      <table className="m-0 w-full border-collapse text-sm">
         {caption && <caption className="sr-only">{caption}</caption>}
         <thead>
           <tr className="bg-sunken">
@@ -52,14 +59,14 @@ export function DotMatrix({
                 key={c.key}
                 scope="col"
                 title={c.title ?? c.header}
-                className="w-7 px-0.5 py-2 align-bottom text-xs font-semibold"
+                className="relative h-30 w-7 min-w-7 p-0 align-bottom text-xs font-semibold"
               >
-                <span className="inline-block max-h-32 rotate-180 overflow-hidden text-ellipsis whitespace-nowrap [writing-mode:vertical-rl]">
+                <span className="absolute bottom-2 left-1/2 block max-w-36 origin-bottom-left -rotate-45 overflow-hidden text-left text-ellipsis whitespace-nowrap">
                   {c.header}
                 </span>
               </th>
             ))}
-            <th scope="col" className="w-10">
+            <th scope="col" className="w-24 min-w-24">
               <span className="sr-only">{editLabel}</span>
             </th>
           </tr>
@@ -67,6 +74,7 @@ export function DotMatrix({
         <tbody>
           {rows.map((r) => {
             const inside = new Set(r.dots);
+            const other = new Set(r.rings ?? []);
             return (
               <tr key={r.key} className="group relative border-t border-rule focus-within:bg-sunken hover:bg-sunken">
                 <th scope="row" className="px-3 py-1 text-left font-normal">
@@ -86,12 +94,21 @@ export function DotMatrix({
                 </th>
                 {columns.map((c) => (
                   <td key={c.key} className="px-0.5 py-1 text-center">
-                    {inside.has(c.key) && (
+                    {inside.has(c.key) ? (
                       <span
                         role="img"
                         aria-label={inLabel(c.header)}
                         className="inline-block size-2.5 rounded-full bg-primary"
                       />
+                    ) : (
+                      other.has(c.key) && (
+                        <span
+                          role="img"
+                          aria-label={ringLabel(c.header)}
+                          data-ring=""
+                          className="inline-block size-2.5 rounded-full border-2 border-primary"
+                        />
+                      )
                     )}
                   </td>
                 ))}

@@ -108,7 +108,7 @@ export function RangeField({
           type="range"
           value={value ?? min}
           onChange={(e) => onChange(Number(e.target.value))}
-          className="min-h-11 min-w-0 flex-1 accent-primary focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-accent"
+          className="min-h-control min-w-0 flex-1 accent-primary focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-accent"
         />
         <input
           {...shared}
@@ -264,7 +264,7 @@ export function CheckboxField({
   const errorId = error ? `${id}-error` : undefined;
   return (
     <div className="flex flex-col gap-1.5">
-      <label className="flex min-h-11 cursor-pointer items-center gap-3 font-bold" htmlFor={id}>
+      <label className="flex min-h-control cursor-pointer items-center gap-3 font-bold" htmlFor={id}>
         <input
           id={id}
           type="checkbox"

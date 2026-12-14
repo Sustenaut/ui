@@ -10,3 +10,9 @@
 @source "./components";
 @source "./form";
 @source "./jsonforms";
+
+/* The one height every control in a row shares (inputs, selects, buttons, tabs, a filter menu's
+   button), so a row of them lines up: h-control, min-h-control. 2.75rem is the 44 px touch target. */
+@theme {
+  --spacing-control: 2.75rem;
+}

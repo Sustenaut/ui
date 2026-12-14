@@ -41,7 +41,7 @@ export function ModeSwitch({
           <label
             key={mode}
             className={cn(
-              "inline-flex min-h-11 items-center gap-1.5 px-3.5 text-sm",
+              "inline-flex min-h-control items-center gap-1.5 px-3.5 text-sm",
               disabled ? "cursor-default" : "cursor-pointer",
               value === mode ? "bg-primary font-bold text-on-primary" : "bg-surface text-ink",
               disabled && "opacity-70",
@@ -297,7 +297,7 @@ export function ConfirmByName({
   const id = `confirm-${name}`;
   return (
     <details className="mt-3 rounded-control border border-warn bg-surface px-3.5 py-3">
-      <summary className="flex min-h-11 cursor-pointer items-center font-bold text-warn">{summary}</summary>
+      <summary className="flex min-h-control cursor-pointer items-center font-bold text-warn">{summary}</summary>
       <form className="mt-2.5 flex flex-col gap-2.5" onSubmit={(e) => e.preventDefault()}>
         <p className="m-0 text-sm text-muted">{warning}</p>
         <label htmlFor={id} className="text-sm text-muted">
@@ -317,7 +317,7 @@ export function ConfirmByName({
           onKeyDown={(e) => {
             if (e.key === "Enter") e.preventDefault();
           }}
-          className="min-h-11 rounded-md border border-rule-strong bg-surface px-2.5 font-mono text-sm text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="min-h-control rounded-md border border-rule-strong bg-surface px-2.5 font-mono text-sm text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent"
         />
         <Button
           variant="warning"

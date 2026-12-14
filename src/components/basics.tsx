@@ -20,7 +20,7 @@ export function Button({ variant = "secondary", size = "normal", className, type
       type={type}
       className={cn(
         "inline-flex cursor-pointer items-center justify-center gap-2 rounded-control border font-bold",
-        size === "small" ? "min-h-9 px-3 text-sm" : "min-h-11 px-4",
+        size === "small" ? "min-h-9 px-3 text-sm" : "min-h-control px-4",
         buttonVariants[variant],
         "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-default disabled:opacity-55",
         className,

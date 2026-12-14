@@ -39,8 +39,8 @@ export function MenuButton({
         title={label}
         className={cn(
           "inline-flex cursor-pointer list-none items-center justify-center gap-1.5 rounded-control border font-bold [&::-webkit-details-marker]:hidden",
-          variant === "primary" && "min-h-11 border-primary bg-primary px-3.5 text-on-primary",
-          variant === "secondary" && "min-h-11 border-rule-strong bg-surface px-3.5 text-ink",
+          variant === "primary" && "min-h-control border-primary bg-primary px-3.5 text-on-primary",
+          variant === "secondary" && "min-h-control border-rule-strong bg-surface px-3.5 text-ink",
           variant === "icon" && "size-11 border-transparent bg-transparent text-ink hover:bg-sunken",
           focus,
         )}
@@ -56,7 +56,7 @@ export function MenuButton({
       >
         {items.map((i) => {
           const cls = cn(
-            "flex min-h-11 w-full cursor-pointer flex-col items-start justify-center rounded-lg border-0 bg-transparent px-2.5 py-1.5 text-left font-[inherit] text-[inherit] no-underline hover:bg-sunken",
+            "flex min-h-control w-full cursor-pointer flex-col items-start justify-center rounded-lg border-0 bg-transparent px-2.5 py-1.5 text-left font-[inherit] text-[inherit] no-underline hover:bg-sunken",
             i.danger ? "text-bad" : "text-ink",
             focus,
           );
