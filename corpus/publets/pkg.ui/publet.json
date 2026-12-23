@@ -2,7 +2,7 @@
   "claims": {
     "identity": {
       "class": "archival",
-      "content": "ui 0.1.6 is released as v0.1.6 from commit 090480fc0087a30e2945e8610503b3da646ab534.",
+      "content": "ui 0.1.7 is released as v0.1.7 from commit b5d303bf01c37000c2897fb8eddf807f914b5dd5.",
       "data": {
         "columns": [
           {
@@ -27,25 +27,25 @@
         "rows": [
           [
             "ui",
-            "0.1.6",
+            "0.1.7",
             "",
             "",
-            "v0.1.6",
-            "090480fc0087a30e2945e8610503b3da646ab534"
+            "v0.1.7",
+            "b5d303bf01c37000c2897fb8eddf807f914b5dd5"
           ]
         ]
       },
-      "scope": "the published release v0.1.6 of ui",
+      "scope": "the published release v0.1.7 of ui",
       "sources": [
         {
           "ref": "ui",
-          "revision": "090480fc0087a30e2945e8610503b3da646ab534"
+          "revision": "b5d303bf01c37000c2897fb8eddf807f914b5dd5"
         }
       ]
     },
     "release": {
       "class": "archival",
-      "content": "ui 0.1.6 was released on 2026-12-14 from commit 090480fc0087a30e2945e8610503b3da646ab534 with these changes.",
+      "content": "ui 0.1.7 was released on 2026-12-23 from commit b5d303bf01c37000c2897fb8eddf807f914b5dd5 with these changes.",
       "data": {
         "columns": [
           {
@@ -61,24 +61,56 @@
             "Update npm packages within their ranges"
           ],
           [
+            "internal",
+            "Update npm packages within their ranges"
+          ],
+          [
+            "internal",
+            "Update npm packages within their ranges"
+          ],
+          [
+            "internal",
+            "Update npm packages within their ranges"
+          ],
+          [
+            "internal",
+            "Update npm packages within their ranges"
+          ],
+          [
+            "internal",
+            "Update npm packages within their ranges"
+          ],
+          [
+            "internal",
+            "Update npm packages within their ranges"
+          ],
+          [
+            "internal",
+            "Update npm packages within their ranges"
+          ],
+          [
+            "internal",
+            "Update npm packages within their ranges"
+          ],
+          [
             "added",
-            "One control height (--spacing-control: h-control, min-h-control) for inputs, selects, buttons and tabs; FilterBar (a filter row with a test id) and FilterMenu; tab icons; WarningIcon and HelpTip, and Field help; DotMatrix set names at 45 degrees and rings where a row has a group another way; the tab row no longer shows a vertical scrollbar"
+            "ConsoleFrame (top bar, and a sidebar of areas as names, icons or hidden), ActionSearch (Ctrl+K), AttentionList and AttentionBell, OperationStatus (a piece of work, step by step), AccountMenu and BarPanel, and a one-line Breadcrumbs for a top bar, for the console"
           ]
         ]
       },
       "depends": [
         "#identity"
       ],
-      "scope": "the published release v0.1.6 of ui",
+      "scope": "the published release v0.1.7 of ui",
       "sources": [
         {
           "ref": "ui",
-          "revision": "090480fc0087a30e2945e8610503b3da646ab534"
+          "revision": "b5d303bf01c37000c2897fb8eddf807f914b5dd5"
         }
       ]
     }
   },
-  "created": "2026-12-14T00:00:00Z",
+  "created": "2026-12-23T00:00:00Z",
   "sections": [
     {
       "heading": "Identity",
