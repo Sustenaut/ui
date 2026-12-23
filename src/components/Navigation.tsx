@@ -6,29 +6,44 @@ const focus = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visi
 export type Crumb = { label: ReactNode; href?: string };
 
 /** A page's title as the way to it: each level a link back, the last one the page itself, drawn
- *  as its heading. */
-export function Breadcrumbs({ items, label = "Breadcrumb" }: { items: Crumb[]; label?: string }) {
+ *  as its heading. `size="bar"` is for a top bar: small, on one line, and no heading (the page
+ *  under it has its own). */
+export function Breadcrumbs({
+  items,
+  label = "Breadcrumb",
+  size = "heading",
+}: {
+  items: Crumb[];
+  label?: string;
+  size?: "heading" | "bar";
+}) {
+  const bar = size === "bar";
+  const text = bar ? "text-base" : "text-lg";
   return (
     <nav aria-label={label}>
-      <ol className="m-0 flex list-none flex-wrap items-baseline gap-x-2 gap-y-1 p-0">
+      <ol className={cn("m-0 flex list-none items-baseline gap-x-2 gap-y-1 p-0", !bar && "flex-wrap")}>
         {items.map((c, i) => {
           const last = i === items.length - 1;
           return (
-            <li key={i} className="flex items-baseline gap-2">
-              {last ? (
+            <li key={i} className={cn("flex items-baseline gap-2", bar && (last ? "min-w-0" : "shrink-0"))}>
+              {last && bar ? (
+                <span aria-current="page" className="truncate font-bold">
+                  {c.label}
+                </span>
+              ) : last ? (
                 <h1 aria-current="page" className="m-0 font-display text-2xl font-extrabold break-all">
                   {c.label}
                 </h1>
               ) : (
                 <>
                   {c.href ? (
-                    <a href={c.href} className={cn("text-lg text-link underline-offset-4 hover:underline", focus)}>
+                    <a href={c.href} className={cn(text, "text-link underline-offset-4 hover:underline", focus)}>
                       {c.label}
                     </a>
                   ) : (
-                    <span className="text-lg text-muted">{c.label}</span>
+                    <span className={cn(text, "text-muted")}>{c.label}</span>
                   )}
-                  <span className="text-lg text-muted" aria-hidden="true">
+                  <span className={cn(text, "text-muted")} aria-hidden="true">
                     ›
                   </span>
                 </>

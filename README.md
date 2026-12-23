@@ -60,6 +60,11 @@ https://plan.sustenaut.eu/components, or locally after `make planning` in busine
 | `DataTable` | Rows of cells by column, scrolling sideways on a phone |
 | `Disclosure` | Content that opens under a one-line summary |
 | `AppShell`, `SideNav` | An app's frame: a header with the brand and the account, a side navigation in sections (current page, indented items, a note per item) and the content; without navigation the content is centred |
+| `ConsoleFrame` | The frame of an app with many areas: a top bar (brand link, sidebar button, breadcrumbs, the app's tools) and a sidebar of areas with an icon and a count each, as names, only icons, or hidden; over the page on a phone |
+| `ActionSearch` | "Find an action" in the top bar, also Ctrl+K: type what you want, go to it; an action the person may not use shows why |
+| `AttentionList`, `AttentionBell` | What needs a person, each with the action that settles it, on a page or behind the bell; a source that did not answer is named, and then an empty list never says "Nothing needs you" |
+| `OperationStatus` | A piece of work and how far it is: state, the step it is at, each step with its time and what it said, why it failed |
+| `AccountMenu`, `BarPanel` | Who is signed in, their roles and app-wide actions; the panel under a round top-bar button both it and the bell use |
 | `StepList` | Numbered steps top to bottom, each a panel that opens under its title (`<details>`, no script needed), with a summary line and tags |
 | `LaunchTile` | Something to start, e.g. an app: title, line, detail and action; when not `available`, greyed, dashed and saying what it `needs` |
 | `CapabilityMatrix` | Rows of providers by columns of capabilities, each cell yes, no or partly with a footnote mark and a trade-off on hover, numbered notes below |
@@ -89,6 +94,7 @@ are props with English defaults, which the page translates:
 - `ExternalIcon`'s `label`;
 - `DateRangeField`'s `startLabel` and `endLabel`;
 - `TableField`'s `addLabel` and `removeLabel`;
+- `ConsoleFrame`'s, `ActionSearch`'s, `AttentionList`'s, `AttentionBell`'s and `AccountMenu`'s `text`, `AttentionBell`'s `label`, and `OperationStatus`'s and `AttentionBell`'s `words`;
 - `SideNav`'s and `StepList`'s `label`;
 - `CapabilityMatrix`'s `text` and `rowHeader`;
 - `DeviceList`'s `headers`;
