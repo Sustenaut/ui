@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { useState, type ReactElement } from "react";
 import { expect, vi } from "vitest";
 import { Given, Then, When } from "quickpickle";
@@ -19,6 +19,7 @@ import {
 
 type World = {
   element?: ReactElement;
+  narrow?: () => void;
   asked?: ReturnType<typeof vi.fn<(mode: SidebarMode) => void>>;
   gone?: ReturnType<typeof vi.fn<(action: FoundAction) => void>>;
   found?: string[];
@@ -31,7 +32,12 @@ const press = (name: string) => fireEvent.click(screen.getByRole("button", { nam
 
 // The frame
 const frame = (world: World, sidebar: string, device: string) => {
-  window.matchMedia = ((query: string) => ({ matches: device === "phone", media: query })) as typeof window.matchMedia;
+  const query = Object.assign(new EventTarget(), { matches: device === "phone" });
+  window.matchMedia = (() => query) as unknown as typeof window.matchMedia;
+  world.narrow = () => {
+    query.matches = true;
+    query.dispatchEvent(new Event("change"));
+  };
   world.asked = vi.fn<(mode: SidebarMode) => void>();
   world.element = (
     <ConsoleFrame
@@ -65,6 +71,27 @@ Given(
 
 When("the person presses {string}", (_w: World, name: string) => {
   press(name);
+});
+
+When("the person presses the key {string}", (_w: World, key: string) => {
+  fireEvent.keyDown(document.body, { key });
+});
+
+When("the window is made as narrow as a phone", (world: World) => {
+  act(world.narrow!);
+});
+
+Then("the button {string} says its sidebar is {word}", (_w: World, name: string, how: string) => {
+  const said = { open: "true", closed: "false", neither: null }[how];
+  expect(screen.getByRole("button", { name }).getAttribute("aria-expanded")).toBe(said);
+});
+
+Then("the page is asked for nothing", (world: World) => {
+  expect(world.asked).not.toHaveBeenCalled();
+});
+
+Then("the focus is on {string}", (_w: World, name: string) => {
+  expect(document.activeElement).toBe(screen.getByRole("button", { name }));
 });
 
 When("the person presses beside the sidebar", () => {
