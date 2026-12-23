@@ -1,0 +1,4 @@
+{
+  "category": "fixed",
+  "change": "ConsoleFrame on a phone: Escape closes the open sidebar, its button says whether it is open, and a window made narrow counts as a phone at once. BarPanel's panel is named by its button"
+}

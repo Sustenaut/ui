@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, useSyncExternalStore, type ReactNode } from "react";
 import { cn } from "../cn";
 import { Breadcrumbs, type Crumb } from "./Navigation";
 
@@ -41,6 +41,7 @@ export function LineIcon({ d, className }: { d: string; className?: string }) {
 export type FrameArea = {
   key: string;
   label: string;
+  /** From the app's own list of areas, never what a person typed: it goes into a link as it is. */
   href: string;
   icon: AreaIconName;
   current?: boolean;
@@ -72,10 +73,24 @@ export function nextSidebar(mode: SidebarMode, phone: boolean): SidebarMode {
   return mode === "full" ? "icons" : mode === "icons" ? "hidden" : "full";
 }
 
-const onPhone = () => window.matchMedia?.("(max-width: 639px)").matches ?? false;
+const phoneQuery = () => window.matchMedia?.("(max-width: 639px)");
+const watchPhone = (changed: () => void) => {
+  const query = phoneQuery();
+  query?.addEventListener("change", changed);
+  return () => query?.removeEventListener("change", changed);
+};
+
+/** Whether the window is as narrow as a phone's, as it is now: a narrowed laptop window counts. */
+const useOnPhone = () =>
+  useSyncExternalStore(
+    watchPhone,
+    () => phoneQuery()?.matches ?? false,
+    () => false,
+  );
 
 /** An app's frame. The page (or the person) decides `sidebar`; the button asks for the next one
- *  through `onSidebar`. On a phone the full sidebar opens over the page. */
+ *  through `onSidebar`. On a phone the full sidebar opens over the page, and Escape or a press
+ *  beside it closes it. */
 export function ConsoleFrame({
   brand,
   crumbs,
@@ -97,7 +112,20 @@ export function ConsoleFrame({
   children: ReactNode;
   text?: FrameText;
 }) {
-  const next = nextSidebar(sidebar, onPhone());
+  const phone = useOnPhone();
+  const next = nextSidebar(sidebar, phone);
+  const over = phone && sidebar === "full";
+  const button = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!over) return;
+    const key = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || e.defaultPrevented) return; // a dialog over it took the key
+      onSidebar("hidden");
+      button.current!.focus();
+    };
+    document.addEventListener("keydown", key);
+    return () => document.removeEventListener("keydown", key);
+  }, [over, onSidebar]);
   return (
     <div className="flex min-h-screen flex-col bg-ground text-ink">
       <a
@@ -116,8 +144,10 @@ export function ConsoleFrame({
           {brand.mark}
         </a>
         <button
+          ref={button}
           type="button"
           aria-label={text.show[next]}
+          aria-expanded={phone ? over : undefined}
           title={text.show[next]}
           onClick={() => onSidebar(next)}
           className={cn(
@@ -214,6 +244,7 @@ export function BarPanel({
 }) {
   const box = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
+  const id = useId();
   useEffect(() => {
     if (!open) return;
     const away = (e: Event) => {
@@ -235,6 +266,7 @@ export function BarPanel({
     >
       <button
         ref={button}
+        id={id}
         type="button"
         aria-label={label}
         title={label}
@@ -250,7 +282,7 @@ export function BarPanel({
       {open && (
         <div
           role="region"
-          aria-label={label}
+          aria-labelledby={id}
           onClick={(e) => {
             if ((e.target as Element).closest("a[href]")) onOpen(false);
           }}

@@ -40,6 +40,38 @@ Feature: The frame of an app with many areas
       When the person presses beside the sidebar
       Then the page is asked for the sidebar "hidden"
 
+    Scenario: On a phone, Escape puts the open sidebar away, and the focus goes to its button
+      Given a console frame on Maintenance's admin windows, its sidebar "full", on a phone
+      When the person presses the key "Escape"
+      Then the page is asked for the sidebar "hidden"
+      And the focus is on "Hide the sidebar"
+
+    Scenario Outline: No other key does, and Escape does nothing where the sidebar stands beside the page
+      Given a console frame on Maintenance's admin windows, its sidebar "full", on a <device>
+      When the person presses the key "<key>"
+      Then the page is asked for nothing
+
+      Examples:
+        | device | key    |
+        | phone  | a      |
+        | laptop | Escape |
+
+    Scenario Outline: On a phone the button says whether the sidebar is open
+      Given a console frame on Maintenance's admin windows, its sidebar "<now>", on a <device>
+      When the person presses the key "Tab"
+      Then the button "<button>" says its sidebar is <said>
+
+      Examples:
+        | device | now    | button                        | said    |
+        | phone  | full   | Hide the sidebar              | open    |
+        | phone  | hidden | Show the sidebar              | closed  |
+        | laptop | full   | Show only the sidebar's icons | neither |
+
+    Scenario: A window made narrow is a phone's from then on
+      Given a console frame on Maintenance's admin windows, its sidebar "icons", on a laptop
+      When the window is made as narrow as a phone
+      Then the button "Show the sidebar" says its sidebar is closed
+
   Rule: The account menu
 
     Scenario: The menu says who is signed in, their roles and what they can do

@@ -9,6 +9,7 @@ import { BarPanel, LineIcon } from "./Frame";
 const focus = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 export type OperationState = "asked" | "waiting" | "running" | "done" | "failed" | "stopped";
+/** `name` tells the steps of one operation apart, so no two share it. */
 export type OperationStep = { name: string; state: OperationState; at?: ReactNode; said?: ReactNode };
 export type Operation = {
   id: string;
@@ -21,6 +22,7 @@ export type Operation = {
   detail?: ReactNode;
   /** Why it failed. */
   why?: ReactNode;
+  /** From the app or a service it trusts, never what a person typed: it goes into a link as it is. */
   href?: string;
   /** What a person can do about it, e.g. Close, or Try again. */
   action?: ReactNode;
@@ -81,8 +83,8 @@ export function OperationStatus({
       )}
       {o.steps && o.steps.length > 0 && (
         <ol className="m-0 flex list-none flex-col gap-2 p-0">
-          {o.steps.map((s, i) => (
-            <li key={i} data-state={s.state} className="flex items-start gap-3">
+          {o.steps.map((s) => (
+            <li key={s.name} data-state={s.state} className="flex items-start gap-3">
               <StepMark state={s.state} />
               <span className="min-w-0 flex-1">
                 <span className={cn(s.state === "running" && "font-bold", s.state === "waiting" && "text-muted")}>
@@ -130,7 +132,8 @@ export type AttentionItem = {
   tone: Tone;
   title: ReactNode;
   why?: ReactNode;
-  /** What settles it: a link to where it is done. */
+  /** What settles it: a link to where it is done, from the app or a service it trusts (see
+   *  `Operation.href`). */
   action: { label: string; href: string };
 };
 

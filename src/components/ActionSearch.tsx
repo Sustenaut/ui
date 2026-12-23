@@ -12,6 +12,7 @@ export type FoundAction = {
   help?: string;
   /** Other words a person may look for, e.g. "tunnel" for an admin window. */
   words?: string[];
+  /** From the app's own list of actions, never what a person typed: it is followed as it is. */
   href: string;
   /** Why this person may not use it, e.g. "Needs the role Operator": shown, not followed. */
   blocked?: string;
