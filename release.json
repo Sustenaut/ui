@@ -13,5 +13,11 @@
     "package-lock.json"
   ],
   "install": "npm install github:Sustenaut/ui#{tag}",
-  "key": "pub:sha2-256:tr3cgbtwuwsj5ppkg5lisgzt6qji2ftj7vymyahzi5hjpstfsw5q"
+  "key": "pub:sha2-256:tr3cgbtwuwsj5ppkg5lisgzt6qji2ftj7vymyahzi5hjpstfsw5q",
+  "keys": {
+    "schryer": [
+      "pub:sha2-256:tr3cgbtwuwsj5ppkg5lisgzt6qji2ftj7vymyahzi5hjpstfsw5q",
+      "pub:sha2-384:mzydcbfzvk6bsald4qjrcofqw7q22vx7p32hna6ze6pf4kbacgrbfbaklo6cdf5z6ar2djz7kimx4"
+    ]
+  }
 }
