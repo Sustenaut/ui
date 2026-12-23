@@ -1,0 +1,4 @@
+{
+  "category": "added",
+  "change": "ConsoleFrame (top bar, and a sidebar of areas as names, icons or hidden), ActionSearch (Ctrl+K), AttentionList and AttentionBell, OperationStatus (a piece of work, step by step), AccountMenu and BarPanel, and a one-line Breadcrumbs for a top bar, for the console"
+}

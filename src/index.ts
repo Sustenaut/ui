@@ -69,5 +69,13 @@ export type { Crumb } from "./components/Navigation";
 export { DotMatrix } from "./components/DotMatrix";
 export type { DotRow } from "./components/DotMatrix";
 export { ConfirmDialog } from "./components/Dialog";
+// The frame of an app with many areas (the console): top bar, sidebar, action search, bell,
+// account menu, and how far a piece of work is.
+export { AccountMenu, BarPanel, ConsoleFrame, LineIcon, nextSidebar } from "./components/Frame";
+export type { AreaIconName, FrameArea, FrameText, SidebarMode } from "./components/Frame";
+export { ActionSearch, findActions } from "./components/ActionSearch";
+export type { ActionSearchText, FoundAction } from "./components/ActionSearch";
+export { AttentionBell, AttentionList, OperationStatus } from "./components/Attention";
+export type { AttentionItem, AttentionText, Operation, OperationState, OperationStep } from "./components/Attention";
 // A person's address as a path segment, and back (vectors in slug-vectors.json, shared with the engine).
 export { emailOf, slugOf } from "./slug";
