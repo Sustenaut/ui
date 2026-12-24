@@ -20,6 +20,7 @@ export default defineConfig({
       "tests/filters.steps.tsx",
       "tests/frame.steps.tsx",
       "tests/display.steps.tsx",
+      "tests/actionform.steps.tsx",
     ],
     // quickpickle inlined, so vite resolves its imports (pngjs/browser) as Node does not.
     server: { deps: { inline: ["quickpickle"] } },

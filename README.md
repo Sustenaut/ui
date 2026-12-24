@@ -88,6 +88,7 @@ https://plan.sustenaut.eu/components, or locally after `make planning` in busine
 | `StateBadge`, `StopLabel` | A need's state, and how a Stop treats it, as labels |
 | `MembershipMatrix` | Who is in which group: a row each (a person), a column per group (a permission set); each cell member or not, a change waiting elsewhere dashed in the warn colour and linked; with `onToggle`, cells that are neither `fixed` nor pending are toggle buttons that tell the page what was asked; an actions column when a row has actions |
 | `PendingTag` | A change waiting elsewhere (a pull request in review) as a warn-coloured tag linking to it, opening in a new tab |
+| `ActionForm` | A whole form for one action, described by the page: its fields, errors, the question before it goes on and the wait |
 | `Form`, `TextField`, `ChoiceField` | Bindings for [react-hook-form](https://react-hook-form.com/): a form, a text input or area, and a `ChoiceGroup` wired to its fields, showing their errors |
 
 ## Text and languages
@@ -98,7 +99,7 @@ are props with English defaults, which the page translates:
 - `Stepper`'s and `Presence`'s `label`;
 - `Panel`'s `newTabLabel`;
 - `ExternalIcon`'s and `Spinner`'s `label`, and `OutLink`'s and `LinkCard`'s `newTabLabel`;
-- `PausedNotice`'s, `pauseEnd`'s and `DarkModeSwitch`'s `text`;
+- `PausedNotice`'s, `pauseEnd`'s, `ActionForm`'s and `DarkModeSwitch`'s `text`;
 - `DateRangeField`'s `startLabel` and `endLabel`;
 - `TableField`'s `addLabel` and `removeLabel`;
 - `ConsoleFrame`'s, `ActionSearch`'s, `AttentionList`'s, `AttentionBell`'s and `AccountMenu`'s `text`, `AttentionBell`'s `label`, and `OperationStatus`'s and `AttentionBell`'s `words`;
@@ -133,6 +134,36 @@ There are two kinds of rule. Field rules (is this value filled in and well
 formed?) belong to react-hook-form. Process rules (may this person do this
 now?) belong to the page's state machine. A valid submit becomes a single
 event sent to the machine, which decides what happens next.
+
+### A form for one action
+
+`ActionForm` is a whole form that a page describes and the library draws: the
+layout, the errors, the question before it goes on and the wait are the same
+everywhere. The description says what is asked. Who may do it (`blocked`),
+what is sent (`onSubmit`) and what a refusal looks like (`onRefused`) stay in
+the page's own code:
+
+```tsx
+<ActionForm
+  title="Invite a person"
+  start={{ address: "", sets: [] as string[] }}
+  fields={[
+    { name: "address", kind: "email", label: "Email address", help: "Where the invitation goes." },
+    { name: "sets", kind: "choices", label: "Their sets", options: sets },
+  ]}
+  submit="Invite"
+  blocked={frozen && "Changes are paused."}
+  ask={({ address, sets }) => ({ title: `Invite ${address}?`, lines: [`They join ${sets.join(", ")}.`], confirm: "Invite" })}
+  onSubmit={(values) => client.invite(values)}
+  onRefused={(e) => setProblem(String(e))}
+/>
+```
+
+A field is a line of `text`, an `email`, `lines` of text, a `choice`, `choices`
+or the page's `own` input. `fields` may be a function of what is filled in so
+far. Every field must be filled in unless it is `optional`; `check` says what
+else is wrong, at a field or of the form as a whole. A new kind belongs here
+once two forms need it; until then the one that does draws its `own`.
 
 ## JSON Forms
 

@@ -6,7 +6,8 @@ export type ButtonProps = ComponentProps<"button"> & {
   size?: "normal" | "small";
   /** Why it can't be pressed now; "" when it can. The reason shows on hover and on keyboard focus,
    *  and is read out with the button, which a `disabled` button allows none of. A page whose button
-   *  can have a reason always passes it, so that the button keeps its focus when the reason goes. */
+   *  can have a reason always passes it, so that the button keeps its focus when the reason goes. It
+   *  puts the button in a span of its own: a width belongs on what is around it. */
   why?: string;
 };
 
@@ -18,7 +19,8 @@ const buttonVariants = {
 };
 
 /** The words that show under something on hover or keyboard focus: inside a `group relative` element.
- *  On a phone they stand at the foot of the screen, where they can't run off its side. */
+ *  On a phone they stand at the foot of the screen, where they can't run off its side (or at the
+ *  foot of an ancestor with a transform, which nothing here has). */
 export const tooltip =
   "invisible fixed inset-x-4 bottom-4 z-20 sm:absolute sm:inset-x-auto sm:top-full sm:bottom-auto sm:left-0 sm:mt-1 sm:w-max sm:max-w-64 rounded-control border border-rule bg-surface px-3 py-2 text-sm font-normal text-ink shadow-lg group-focus-within:visible group-hover:visible";
 
@@ -103,8 +105,8 @@ export function Callout({
       {children}
       {details.length > 0 && (
         <ul className="mt-2 mb-0 pl-5 text-sm">
-          {details.map((line) => (
-            <li key={line}>{line}</li>
+          {details.map((line, i) => (
+            <li key={i}>{line}</li>
           ))}
         </ul>
       )}

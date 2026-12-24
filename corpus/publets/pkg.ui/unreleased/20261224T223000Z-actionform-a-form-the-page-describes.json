@@ -1,0 +1,4 @@
+{
+  "category": "added",
+  "change": "ActionForm: a whole form for one action, which the page describes (fields, checks, the question before it goes on) and the library draws"
+}
