@@ -1,32 +1,62 @@
-import type { ComponentProps, ReactNode } from "react";
+import { useId, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../cn";
 
 export type ButtonProps = ComponentProps<"button"> & {
   variant?: "primary" | "secondary" | "quiet" | "warning";
   size?: "normal" | "small";
+  /** Why it can't be pressed now; "" when it can. The reason shows on hover and on keyboard focus,
+   *  and is read out with the button, which a `disabled` button allows none of. A page whose button
+   *  can have a reason always passes it, so that the button keeps its focus when the reason goes. */
+  why?: string;
 };
 
 const buttonVariants = {
   primary: "border-primary bg-primary text-on-primary",
-  secondary: "border-rule-strong bg-surface text-ink hover:enabled:border-primary",
-  quiet: "border-transparent bg-transparent text-link hover:enabled:underline",
-  warning: "border-rule-strong bg-surface text-warn hover:enabled:border-warn",
+  secondary: "border-rule-strong bg-surface text-ink not-aria-disabled:hover:enabled:border-primary",
+  quiet: "border-transparent bg-transparent text-link not-aria-disabled:hover:enabled:underline",
+  warning: "border-rule-strong bg-surface text-warn not-aria-disabled:hover:enabled:border-warn",
 };
 
+/** The words that show under something on hover or keyboard focus: inside a `group relative` element.
+ *  On a phone they stand at the foot of the screen, where they can't run off its side. */
+export const tooltip =
+  "invisible fixed inset-x-4 bottom-4 z-20 sm:absolute sm:inset-x-auto sm:top-full sm:bottom-auto sm:left-0 sm:mt-1 sm:w-max sm:max-w-64 rounded-control border border-rule bg-surface px-3 py-2 text-sm font-normal text-ink shadow-lg group-focus-within:visible group-hover:visible";
+
 /** A button. `variant="primary"` for the one main action on a screen. */
-export function Button({ variant = "secondary", size = "normal", className, type = "button", ...rest }: ButtonProps) {
-  return (
+export function Button({
+  variant = "secondary",
+  size = "normal",
+  className,
+  type = "button",
+  why,
+  ...rest
+}: ButtonProps) {
+  const id = useId();
+  const button = (
     <button
       type={type}
       className={cn(
         "inline-flex cursor-pointer items-center justify-center gap-2 rounded-control border font-bold",
         size === "small" ? "min-h-9 px-3 text-sm" : "min-h-control px-4",
         buttonVariants[variant],
-        "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-default disabled:opacity-55",
+        "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-default disabled:opacity-55 aria-disabled:cursor-default aria-disabled:opacity-55",
         className,
       )}
       {...rest}
+      // Also stops a submit button from sending its form, by a click or by Enter in a field.
+      {...(why && { "aria-disabled": true, "aria-describedby": id, onClick: (e) => e.preventDefault() })}
     />
+  );
+  if (why === undefined) return button;
+  return (
+    <span className="group relative inline-flex">
+      {button}
+      {why && (
+        <span id={id} role="tooltip" className={tooltip}>
+          {why}
+        </span>
+      )}
+    </span>
   );
 }
 
@@ -55,14 +85,29 @@ export function Tag({ tone = "neutral", dot, children }: { tone?: Tone; dot?: bo
   );
 }
 
-/** A highlighted message. */
-export function Callout({ tone = "neutral", children }: { tone?: Tone; children: ReactNode }) {
+/** A highlighted message; `details` lists the lines behind it, e.g. each thing a check refused. */
+export function Callout({
+  tone = "neutral",
+  details = [],
+  children,
+}: {
+  tone?: Tone;
+  details?: string[];
+  children: ReactNode;
+}) {
   return (
     <div
       className={cn("rounded-control border-l-4 px-3.5 py-2.5", soft[tone], edge[tone])}
       role={tone === "danger" || tone === "warning" ? "alert" : undefined}
     >
       {children}
+      {details.length > 0 && (
+        <ul className="mt-2 mb-0 pl-5 text-sm">
+          {details.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

@@ -37,11 +37,17 @@ https://plan.sustenaut.eu/components, or locally after `make planning` in busine
 |---|---|
 | `Stepper` | Steps of a process as circles, left to right, each with a label and a detail line ("2 of 3 issues") |
 | `Presence` | Who is on a page now: an icon and a count per role; hover or focus a role for the names |
-| `Button` | Primary, secondary, quiet or warning; normal or small |
+| `Button` | Primary, secondary, quiet or warning; normal or small. `why` says why it can't be pressed now: on hover, on keyboard focus and to a screen reader |
 | `Meter` | An amount out of a total, with a preview of an amount about to be added; going over shows, it isn't blocked |
 | `Panel` | An information block: eyebrow, title (optionally a link that opens in a new tab), actions, content |
 | `Stat` | One number with its label |
-| `Callout` | A highlighted message: neutral, success, warning or danger |
+| `Callout` | A highlighted message: neutral, success, warning or danger, with the lines behind it as `details` |
+| `OutLink` | A link that opens in a new tab and says so with its icon: in a sentence, or by itself as an action |
+| `LinkCard` | Something to go to, as a card pressed anywhere on it and outlined under the pointer; without a link, it says what it `needs` |
+| `Spinner` | Work in progress of unknown length |
+| `PausedNotice`, `pauseEnd` | Something paused until a time, in the reader's own clock, counting down to it and on past it; that end in words, for a button's `why` |
+| `DangerAction` | One risky thing a person can do: a title with the warning icon, what it does, then its control, or why it is `unavailable` |
+| `DarkModeSwitch` | Light or dark, as a round top-bar button; the app keeps the choice |
 | `Tag` | A short label or state |
 | `FormSection`, `Field` | A group of inputs with a heading; one labelled input with its hint and error |
 | `ChoiceGroup` | Pick one of a few options shown as large buttons (a radio group), e.g. hours or a vote |
@@ -91,7 +97,8 @@ are props with English defaults, which the page translates:
 - `Meter`'s `text` and `format`;
 - `Stepper`'s and `Presence`'s `label`;
 - `Panel`'s `newTabLabel`;
-- `ExternalIcon`'s `label`;
+- `ExternalIcon`'s and `Spinner`'s `label`, and `OutLink`'s and `LinkCard`'s `newTabLabel`;
+- `PausedNotice`'s, `pauseEnd`'s and `DarkModeSwitch`'s `text`;
 - `DateRangeField`'s `startLabel` and `endLabel`;
 - `TableField`'s `addLabel` and `removeLabel`;
 - `ConsoleFrame`'s, `ActionSearch`'s, `AttentionList`'s, `AttentionBell`'s and `AccountMenu`'s `text`, `AttentionBell`'s `label`, and `OperationStatus`'s and `AttentionBell`'s `words`;

@@ -337,3 +337,38 @@ export function AccountMenu({
     </BarPanel>
   );
 }
+
+const MOON = "M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z";
+const SUN =
+  "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4";
+
+export type DarkModeText = { name: string; toLight: string; toDark: string };
+
+/** Light or dark, as a round top-bar button that shows what pressing it gives: the sun or the moon.
+ *  The app says which it is and keeps what the person chose. */
+export function DarkModeSwitch({
+  dark,
+  onToggle,
+  text = { name: "Dark mode", toLight: "Switch to light", toDark: "Switch to dark" },
+}: {
+  dark: boolean;
+  onToggle: () => void;
+  text?: DarkModeText;
+}) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={dark}
+      aria-label={text.name}
+      title={dark ? text.toLight : text.toDark}
+      onClick={onToggle}
+      className={cn(
+        "inline-flex size-11 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 text-ink hover:bg-sunken",
+        focus,
+      )}
+    >
+      <LineIcon d={dark ? SUN : MOON} />
+    </button>
+  );
+}
