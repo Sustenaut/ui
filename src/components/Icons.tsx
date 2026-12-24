@@ -1,5 +1,6 @@
 import { useId, type ReactNode } from "react";
 import { cn } from "../cn";
+import { tooltip } from "./basics";
 
 // Small icons that mean the same thing everywhere in the app, so a person learns them once: the
 // warning triangle marks risky actions (a "Danger zone" tab, a button that removes); the help
@@ -52,11 +53,7 @@ export function HelpTip({ label, children }: { label: string; children: ReactNod
           <path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01" />
         </svg>
       </button>
-      <span
-        role="tooltip"
-        id={id}
-        className="invisible absolute top-full left-0 z-20 mt-1 w-64 rounded-control border border-rule bg-surface px-3 py-2 text-sm font-normal text-ink shadow-lg group-focus-within:visible group-hover:visible sm:left-1/2 sm:-translate-x-1/2"
-      >
+      <span role="tooltip" id={id} className={cn(tooltip, "sm:left-1/2 sm:w-64 sm:-translate-x-1/2")}>
         {children}
       </span>
     </span>

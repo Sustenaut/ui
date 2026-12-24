@@ -4,6 +4,10 @@
 export { cn } from "./cn";
 export { Button, Callout, ExternalIcon, Panel, Stat, Tag } from "./components/basics";
 export type { ButtonProps, Tone } from "./components/basics";
+export { LinkCard, OutLink } from "./components/Links";
+export { PausedNotice, pauseEnd, Spinner } from "./components/Waiting";
+export type { PauseText } from "./components/Waiting";
+export { DangerAction } from "./components/Danger";
 export { Stepper } from "./components/Stepper";
 export type { Step } from "./components/Stepper";
 export { Meter } from "./components/Meter";
@@ -71,8 +75,8 @@ export type { DotRow } from "./components/DotMatrix";
 export { ConfirmDialog } from "./components/Dialog";
 // The frame of an app with many areas (the console): top bar, sidebar, action search, bell,
 // account menu, and how far a piece of work is.
-export { AccountMenu, BarPanel, ConsoleFrame, LineIcon, nextSidebar } from "./components/Frame";
-export type { AreaIconName, FrameArea, FrameText, SidebarMode } from "./components/Frame";
+export { AccountMenu, BarPanel, ConsoleFrame, DarkModeSwitch, LineIcon, nextSidebar } from "./components/Frame";
+export type { AreaIconName, DarkModeText, FrameArea, FrameText, SidebarMode } from "./components/Frame";
 export { ActionSearch, findActions } from "./components/ActionSearch";
 export type { ActionSearchText, FoundAction } from "./components/ActionSearch";
 export { AttentionBell, AttentionList, OperationStatus } from "./components/Attention";

@@ -6,7 +6,7 @@ export function PageHeading({ title, lede, actions }: { title: ReactNode; lede?:
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="m-0 font-display text-3xl font-extrabold">{title}</h1>
+        <h1 className="m-0 min-w-0 font-display text-3xl font-extrabold break-words">{title}</h1>
         {actions}
       </div>
       {lede && <p className="m-0 max-w-3xl text-muted">{lede}</p>}
