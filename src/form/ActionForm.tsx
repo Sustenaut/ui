@@ -1,0 +1,268 @@
+// A form for one action, described by the page and drawn here: always the same layout, errors,
+// question before it goes on, and wait. The description says what is asked, never who may do it or
+// what then happens: those stay in the page's own code (`blocked`, `onSubmit`).
+import { useEffect, useState, type ComponentProps, type ReactElement, type ReactNode } from "react";
+import {
+  Controller,
+  useForm,
+  type Control,
+  type DefaultValues,
+  type FieldValues,
+  type Path,
+  type PathValue,
+} from "react-hook-form";
+import { Button, Callout } from "../components/basics";
+import { ConfirmDialog } from "../components/Dialog";
+import { Field, FormSection } from "../components/Form";
+import { MultiChoiceField } from "../components/Inputs";
+
+export type ActionOption = string | { value: string; label: string };
+
+type Asked<T extends FieldValues> = {
+  name: Path<T>;
+  label: string;
+  /** Behind a help mark after the label. */
+  help?: ReactNode;
+  /** May be left empty; every other field must be filled in. */
+  optional?: boolean;
+  /** What is wrong with a value that is filled in, if anything. */
+  check?: (value: never, values: T) => string | undefined;
+};
+
+/** One thing a form asks. Text comes without the spaces around it. */
+export type ActionField<T extends FieldValues> = Asked<T> &
+  (
+    | { kind?: "text" | "email" | "lines"; placeholder?: string }
+    /** One of a list; an optional one offers `none` first. */
+    | { kind: "choice"; options: ActionOption[]; none?: string }
+    /** Any number of a list: the value is the array of those chosen. */
+    | { kind: "choices"; options: ActionOption[] }
+    /** The page's own input, for what no kind here draws. It gets its label, error and ids as any other. */
+    | { kind: "own"; draw: (input: { value: unknown; onChange: (value: unknown) => void }) => ReactElement<object> }
+  );
+
+export type ActionFormText = {
+  missing: string;
+  noneChosen: string;
+  noEmail: string;
+  choose: string;
+};
+const english: ActionFormText = {
+  missing: "Fill this in.",
+  noneChosen: "Choose at least one.",
+  noEmail: "This is not an email address.",
+  choose: "Choose one",
+};
+
+/** What the person is asked before the form goes on. */
+export type ActionQuestion = { title: string; lines: string[]; note?: ReactNode; confirm: string };
+
+const listed = (options: ActionOption[]) => options.map((o) => (typeof o === "string" ? { value: o, label: o } : o));
+const empty = (value: unknown) =>
+  value === undefined || value === null || value === "" || (Array.isArray(value) && value.length === 0);
+
+/** One of a list. A choice the list no longer offers, since another field changed it, is dropped. */
+function Choice({
+  value,
+  onChange,
+  options,
+  first,
+  ...rest
+}: Omit<ComponentProps<"select">, "value" | "onChange"> & {
+  value: string;
+  onChange: (value: string) => void;
+  options: ActionOption[];
+  /** The words of the empty choice; none is offered without them. */
+  first?: string;
+}) {
+  const all = listed(options);
+  const offered = all.some((o) => o.value === value) || (first !== undefined && value === "");
+  const instead = first === undefined ? (all[0]?.value ?? "") : "";
+  useEffect(() => {
+    if (!offered && value !== instead) onChange(instead);
+  }, [offered, value, instead, onChange]);
+  return (
+    <select {...rest} value={offered ? value : instead} onChange={(e) => onChange(e.target.value)}>
+      {first !== undefined && <option value="">{first}</option>}
+      {all.map((o) => (
+        <option key={o.value} value={o.value}>
+          {o.label}
+        </option>
+      ))}
+    </select>
+  );
+}
+
+function Drawn<T extends FieldValues>({
+  field: f,
+  control,
+  starts,
+  text,
+}: {
+  field: ActionField<T>;
+  control: Control<T>;
+  /** The field's value when the form opens: a choice that starts empty offers "Choose one". */
+  starts: unknown;
+  text: ActionFormText;
+}) {
+  const wrong = (value: unknown, values: T) => {
+    const said = typeof value === "string" ? value.trim() : value;
+    if (empty(said)) return f.optional ? true : Array.isArray(said) ? text.noneChosen : text.missing;
+    if (f.kind === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(said))) return text.noEmail;
+    return f.check?.(said as never, values) ?? true;
+  };
+  return (
+    <Controller
+      name={f.name}
+      control={control}
+      rules={{ validate: wrong }}
+      render={({ field: { value, onChange, ref, onBlur }, fieldState: { error } }) => {
+        if (f.kind === "choices")
+          return (
+            <MultiChoiceField
+              label={f.label}
+              hint={f.help}
+              error={error?.message}
+              choices={listed(f.options)}
+              value={value as string[]}
+              onChange={onChange}
+            />
+          );
+        const input = { ref, onBlur, "aria-required": !f.optional };
+        const typed = {
+          ...input,
+          value: value as string,
+          onChange: (e: { target: { value: string } }) => onChange(e.target.value),
+        };
+        return (
+          <Field label={f.label} help={f.help} error={error?.message}>
+            {f.kind === "own" ? (
+              f.draw({ value, onChange })
+            ) : f.kind === "choice" ? (
+              <Choice
+                {...input}
+                value={value as string}
+                onChange={onChange}
+                options={f.options}
+                first={f.optional ? (f.none ?? "") : starts === "" ? text.choose : undefined}
+              />
+            ) : f.kind === "lines" ? (
+              <textarea rows={3} placeholder={f.placeholder} {...typed} />
+            ) : (
+              <input type={f.kind ?? "text"} placeholder={f.placeholder} {...typed} />
+            )}
+          </Field>
+        );
+      }}
+    />
+  );
+}
+
+/** A form for one action. Its button says why while the page has it `blocked`; pressed too early, the
+ *  form names what is missing, field by field. With `ask`, a question lists what will happen and only
+ *  its confirmation goes on. It waits for `onSubmit`, then starts afresh; when `onSubmit` rejects,
+ *  the page is told and everything filled in stays. */
+export function ActionForm<T extends FieldValues>({
+  title,
+  help,
+  start,
+  fields,
+  submit,
+  blocked,
+  check,
+  ask,
+  onSubmit,
+  onRefused,
+  text,
+}: {
+  title: string;
+  help?: ReactNode;
+  /** Every field's value when the form opens. */
+  start: T;
+  /** What it asks; a function when that depends on what is filled in so far. */
+  fields: ActionField<T>[] | ((values: T) => ActionField<T>[]);
+  /** The button's words. */
+  submit: string;
+  /** Why the action can't be done now, or by this person. */
+  blocked?: string;
+  /** What is wrong with the values together, once each is right by itself. */
+  check?: (values: T) => string | undefined;
+  ask?: (values: T) => ActionQuestion;
+  onSubmit: (values: T) => Promise<void>;
+  onRefused: (e: unknown) => void;
+  text?: Partial<ActionFormText>;
+}) {
+  const { control, handleSubmit, reset, watch } = useForm<T>({ defaultValues: start as DefaultValues<T> });
+  const [asked, setAsked] = useState<T>();
+  const [busy, setBusy] = useState(false);
+  const [wrong, setWrong] = useState<string>();
+  const words = { ...english, ...text };
+  const now = watch();
+  const all = typeof fields === "function" ? fields(now) : fields;
+  const go = async (values: T) => {
+    setBusy(true);
+    try {
+      await onSubmit(values);
+      reset();
+    } catch (e) {
+      onRefused(e);
+    } finally {
+      setBusy(false);
+      setAsked(undefined);
+    }
+  };
+  const filled = (said: T) => {
+    const values = Object.fromEntries(
+      Object.entries(said).map(([name, value]) => [name, typeof value === "string" ? value.trim() : value]),
+    ) as T;
+    const together = check?.(values);
+    setWrong(together);
+    if (together) return;
+    if (ask) setAsked(values);
+    else void go(values);
+  };
+  const question = asked && ask?.(asked);
+  return (
+    <>
+      <form
+        noValidate
+        aria-label={title}
+        className="max-w-xl"
+        onSubmit={(e) => void handleSubmit(filled, () => setWrong(undefined))(e)}
+      >
+        <FormSection legend={title} hint={help}>
+          {all.map((field) => (
+            <Drawn
+              key={field.name}
+              field={field}
+              control={control}
+              starts={start[field.name] as PathValue<T, Path<T>>}
+              text={words}
+            />
+          ))}
+          {wrong && <Callout tone="danger">{wrong}</Callout>}
+          <span>
+            <Button type="submit" variant="primary" why={blocked ?? ""} disabled={busy}>
+              {submit}
+            </Button>
+          </span>
+        </FormSection>
+      </form>
+      <ConfirmDialog
+        open={question !== undefined}
+        title={question?.title}
+        confirm={question?.confirm ?? ""}
+        busy={busy}
+        onConfirm={() => void go(asked!)}
+        onCancel={() => setAsked(undefined)}
+      >
+        <ul className="m-0 flex flex-col gap-1 pl-5">
+          {question?.lines.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+        {question?.note && <p className="m-0 text-sm text-muted">{question.note}</p>}
+      </ConfirmDialog>
+    </>
+  );
+}

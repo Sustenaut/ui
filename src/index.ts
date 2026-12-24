@@ -33,6 +33,9 @@ export { Presence } from "./components/Presence";
 export type { PresenceGroup } from "./components/Presence";
 // react-hook-form bindings: the page owns useForm and its rules; these connect fields and show errors.
 export { ChoiceField, Form, TextField } from "./form/bindings";
+// A whole form for one action, described by the page.
+export { ActionForm } from "./form/ActionForm";
+export type { ActionField, ActionFormText, ActionOption, ActionQuestion } from "./form/ActionForm";
 export { DataTable, Disclosure, LinkList, PageHeading, TagLink } from "./components/Content";
 export type { Column, LinkItem } from "./components/Content";
 export { LocaleMenu } from "./components/LocaleMenu";
