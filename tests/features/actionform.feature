@@ -89,6 +89,13 @@ Feature: A form for one action, described by the page
       And they press "Yes, book it"
       Then it booked "kaja@x.eu large sun 12 3"
 
+    Scenario: A form under another tab starts with its own values
+      Given a form under each of two tabs
+      When it is drawn
+      Then the field "Pick" has "value" set to "one tray"
+      When the person clicks the tab "Tab two", which the page is not told of
+      Then the field "Pick" has "value" set to "two tray"
+
   Rule: Going on
 
     Scenario: It asks first, and only the confirmation sends it, without the spaces around the words

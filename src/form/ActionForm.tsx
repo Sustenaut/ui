@@ -64,6 +64,7 @@ function Choice({
   onChange,
   options,
   none,
+  required,
   ...rest
 }: Omit<ComponentProps<"select">, "value" | "onChange"> & {
   value: string;
@@ -78,8 +79,8 @@ function Choice({
     if (!offered && value !== "") onChange("");
   }, [offered, value, onChange]);
   return (
-    <select {...rest} value={offered ? value : ""} onChange={(e) => onChange(e.target.value)}>
-      {(!rest["aria-required"] || !offered) && <option value="">{none}</option>}
+    <select {...rest} aria-required={required} value={offered ? value : ""} onChange={(e) => onChange(e.target.value)}>
+      {(!required || !offered) && <option value="">{none}</option>}
       {all.map((o) => (
         <option key={o.value} value={o.value}>
           {o.label}
@@ -136,6 +137,7 @@ function Drawn<T extends FieldValues>({
             ) : f.kind === "choice" ? (
               <Choice
                 {...input}
+                required={!f.optional}
                 value={value as string}
                 onChange={onChange}
                 options={f.options}
