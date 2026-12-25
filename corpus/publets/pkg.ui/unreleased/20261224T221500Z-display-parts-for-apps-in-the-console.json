@@ -1,4 +1,0 @@
-{
-  "category": "added",
-  "change": "For apps drawn in the console: OutLink, LinkCard (a card pressed anywhere on it), Spinner, PausedNotice with a countdown and pauseEnd, DangerAction, DarkModeSwitch, a Button's `why` (the reason it can't be pressed, for the keyboard and a screen reader too) and a Callout's `details`"
-}

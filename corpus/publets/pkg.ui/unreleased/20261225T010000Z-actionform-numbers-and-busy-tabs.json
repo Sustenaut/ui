@@ -1,4 +1,0 @@
-{
-  "category": "added",
-  "change": "ActionForm asks for whole numbers (`number`); a required choice that is no longer offered is made again instead of becoming the first; a tab can show that its content is being read (`busy`)"
-}

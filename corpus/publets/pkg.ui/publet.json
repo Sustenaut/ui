@@ -2,7 +2,7 @@
   "claims": {
     "identity": {
       "class": "archival",
-      "content": "ui 0.1.7 is released as v0.1.7 from commit b5d303bf01c37000c2897fb8eddf807f914b5dd5.",
+      "content": "ui 0.1.8 is released as v0.1.8 from commit 6bd729907740cbde157bc8231d8e8ed97b06d455.",
       "data": {
         "columns": [
           {
@@ -27,25 +27,25 @@
         "rows": [
           [
             "ui",
-            "0.1.7",
+            "0.1.8",
             "",
             "",
-            "v0.1.7",
-            "b5d303bf01c37000c2897fb8eddf807f914b5dd5"
+            "v0.1.8",
+            "6bd729907740cbde157bc8231d8e8ed97b06d455"
           ]
         ]
       },
-      "scope": "the published release v0.1.7 of ui",
+      "scope": "the published release v0.1.8 of ui",
       "sources": [
         {
           "ref": "ui",
-          "revision": "b5d303bf01c37000c2897fb8eddf807f914b5dd5"
+          "revision": "6bd729907740cbde157bc8231d8e8ed97b06d455"
         }
       ]
     },
     "release": {
       "class": "archival",
-      "content": "ui 0.1.7 was released on 2026-12-23 from commit b5d303bf01c37000c2897fb8eddf807f914b5dd5 with these changes.",
+      "content": "ui 0.1.8 was released on 2026-12-25 from commit 6bd729907740cbde157bc8231d8e8ed97b06d455 with these changes.",
       "data": {
         "columns": [
           {
@@ -57,36 +57,16 @@
         ],
         "rows": [
           [
-            "internal",
-            "Update npm packages within their ranges"
+            "fixed",
+            "ConsoleFrame on a phone: Escape closes the open sidebar, its button says whether it is open, and a window made narrow counts as a phone at once. BarPanel's panel is named by its button"
           ],
           [
-            "internal",
-            "Update npm packages within their ranges"
+            "added",
+            "For apps drawn in the console: OutLink, LinkCard (a card pressed anywhere on it), Spinner, PausedNotice with a countdown and pauseEnd, DangerAction, DarkModeSwitch, a Button's `why` (the reason it can't be pressed, for the keyboard and a screen reader too) and a Callout's `details`"
           ],
           [
-            "internal",
-            "Update npm packages within their ranges"
-          ],
-          [
-            "internal",
-            "Update npm packages within their ranges"
-          ],
-          [
-            "internal",
-            "Update npm packages within their ranges"
-          ],
-          [
-            "internal",
-            "Update npm packages within their ranges"
-          ],
-          [
-            "internal",
-            "Update npm packages within their ranges"
-          ],
-          [
-            "internal",
-            "Update npm packages within their ranges"
+            "added",
+            "ActionForm: a whole form for one action, which the page describes (fields, checks, the question before it goes on) and the library draws"
           ],
           [
             "internal",
@@ -94,23 +74,97 @@
           ],
           [
             "added",
-            "ConsoleFrame (top bar, and a sidebar of areas as names, icons or hidden), ActionSearch (Ctrl+K), AttentionList and AttentionBell, OperationStatus (a piece of work, step by step), AccountMenu and BarPanel, and a one-line Breadcrumbs for a top bar, for the console"
+            "ActionForm asks for whole numbers (`number`); a required choice that is no longer offered is made again instead of becoming the first; a tab can show that its content is being read (`busy`)"
+          ],
+          [
+            "fixed",
+            "Tabs: what is filled in under one tab no longer carries over to another's"
           ]
         ]
       },
       "depends": [
         "#identity"
       ],
-      "scope": "the published release v0.1.7 of ui",
+      "scope": "the published release v0.1.8 of ui",
       "sources": [
         {
           "ref": "ui",
-          "revision": "b5d303bf01c37000c2897fb8eddf807f914b5dd5"
+          "revision": "6bd729907740cbde157bc8231d8e8ed97b06d455"
+        }
+      ]
+    },
+    "security": {
+      "class": "archival",
+      "content": "ui 0.1.8 passed these security checks before release on 2026-12-25.",
+      "data": {
+        "columns": [
+          {
+            "name": "kind"
+          },
+          {
+            "name": "name"
+          },
+          {
+            "name": "command"
+          },
+          {
+            "name": "tool"
+          },
+          {
+            "name": "result"
+          }
+        ],
+        "rows": [
+          [
+            "approval",
+            "approved_by",
+            "",
+            "",
+            "schryer"
+          ],
+          [
+            "approval",
+            "approval",
+            "",
+            "",
+            "https://github.com/Sustenaut/release-controlplane/actions/runs/51795444598"
+          ],
+          [
+            "approval",
+            "approved_plan",
+            "",
+            "",
+            "5ff44caab197a52aa1c3eda5d8bd1e75f7a755d000f63fffc3b1d5982ed725ce"
+          ],
+          [
+            "approval",
+            "approved_sha",
+            "",
+            "",
+            "6bd729907740cbde157bc8231d8e8ed97b06d455"
+          ],
+          [
+            "approval",
+            "cut_sha",
+            "",
+            "",
+            "6bd729907740cbde157bc8231d8e8ed97b06d455"
+          ]
+        ]
+      },
+      "depends": [
+        "#identity"
+      ],
+      "scope": "the published release v0.1.8 of ui",
+      "sources": [
+        {
+          "ref": "ui",
+          "revision": "6bd729907740cbde157bc8231d8e8ed97b06d455"
         }
       ]
     }
   },
-  "created": "2026-12-23T00:00:00Z",
+  "created": "2026-12-25T00:00:00Z",
   "sections": [
     {
       "heading": "Identity",
@@ -125,6 +179,14 @@
       "items": [
         {
           "ref": "#release"
+        }
+      ]
+    },
+    {
+      "heading": "Security",
+      "items": [
+        {
+          "ref": "#security"
         }
       ]
     }
