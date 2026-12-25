@@ -1,5 +1,6 @@
 import { useId, useRef, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "../cn";
+import { Spinner } from "./Waiting";
 
 /** One tab. A `disabled` tab shows but can't be opened; `tip` says why, on hover and to a screen reader.
  *  `icon` goes before the label (e.g. WarningIcon on a tab of risky actions), so the same kind of tab
@@ -11,6 +12,9 @@ export type Tab = {
   disabled?: boolean;
   tip?: string;
   icon?: ReactNode;
+  /** What the tab shows is being read: a small spinner after the label. Give it as false otherwise, so
+   *  that its place is kept and no tab moves. It is for the eye alone: the content says it in words. */
+  busy?: boolean;
 };
 
 /** Content in tabs: one panel at a time, picked from a row of tabs, drawn as tabs (a line under the
@@ -80,7 +84,8 @@ export function Tabs({
                 if (!t.disabled) onChange(t.id);
               }}
               className={cn(
-                "inline-flex min-h-control cursor-pointer items-center gap-2 rounded-none border-0 border-b-3 bg-transparent px-3.5 font-bold whitespace-nowrap",
+                "relative inline-flex min-h-control cursor-pointer items-center gap-2 rounded-none border-0 border-b-3 bg-transparent px-3.5 font-bold whitespace-nowrap",
+                t.busy !== undefined && "pr-7",
                 selected ? "border-primary text-ink" : "border-transparent text-muted",
                 t.disabled ? "cursor-not-allowed opacity-55" : !selected && "hover:text-ink",
                 "focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-accent",
@@ -93,6 +98,11 @@ export function Tabs({
               )}
               {t.label}
               {t.tip && <span className="sr-only">: {t.tip}</span>}
+              {t.busy && (
+                <span aria-hidden="true" data-busy="" className="absolute right-2 inline-flex">
+                  <Spinner className="size-3" />
+                </span>
+              )}
             </button>
           );
         })}

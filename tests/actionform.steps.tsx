@@ -8,7 +8,15 @@ import { begin, find, type DomWorld } from "./dom.steps";
 
 // ActionForm, with a form that uses every kind of field. What the page is told is pushed to the world's reports.
 {
-  const start = { who: "", tray: "", place: "", light: [] as string[], days: 3, notes: "" };
+  const start = {
+    who: "",
+    tray: "",
+    place: "",
+    light: [] as string[],
+    pots: 2,
+    days: 3,
+    notes: "",
+  };
   type Booking = typeof start;
   const fields = ({ tray }: Booking): ActionField<Booking>[] => [
     {
@@ -28,6 +36,7 @@ import { begin, find, type DomWorld } from "./dom.steps";
       optional: true,
     },
     { name: "light", kind: "choices", label: "Light", options: ["sun", "led"] },
+    { name: "pots", kind: "number", label: "Pots", min: 1, max: 12 },
     {
       name: "days",
       kind: "own",
@@ -51,13 +60,13 @@ import { begin, find, type DomWorld } from "./dom.steps";
         check={({ tray }) => (tray === "small" ? "A small tray gets no notes." : undefined)}
         ask={({ who, tray, light }) => ({
           title: `Book a ${tray} tray?`,
-          lines: [`${who} gets it, in ${light.join(", ")}.`],
+          lines: [`${who} gets it, in ${light.join(", ")}.`, "It is watered.", "It is watered."],
           note: "It can be brought back at any time.",
           confirm: "Yes, book it",
         })}
-        onSubmit={async ({ who, tray, light, days }) => {
+        onSubmit={async ({ who, tray, light, pots, days }) => {
           if (more.refused) throw new Error(more.refused);
-          world.reports.push(`sent ${who} ${tray} ${light.join("+")} ${days}`);
+          world.reports.push(`sent ${who} ${tray} ${light.join("+")} ${pots} ${days}`);
         }}
         onRefused={(e) => world.reports.push(`refused: ${(e as Error).message}`)}
       />,
@@ -98,6 +107,10 @@ import { begin, find, type DomWorld } from "./dom.steps";
     await userEvent.selectOptions(find(world, "field", "Tray"), tray);
     await userEvent.click(find(world, "checkbox", light));
     await userEvent.type(find(world, "field", "Notes"), "Mind the leak");
+  });
+  When("they type {string} as {string}", async (world: DomWorld, words: string, label: string) => {
+    await userEvent.clear(find(world, "field", label));
+    if (words) await userEvent.type(find(world, "field", label), words);
   });
   When("they choose {string} as {string}", (world: DomWorld, option: string, label: string) =>
     userEvent.selectOptions(find(world, "field", label), option),
