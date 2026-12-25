@@ -20,7 +20,8 @@ export type Tab = {
 /** Content in tabs: one panel at a time, picked from a row of tabs, drawn as tabs (a line under the
  *  row, the open tab underlined), not as buttons. The arrow keys, Home and End move between
  *  tabs, skipping disabled ones. The page keeps which tab is open (`value`) and hears of a change
- *  (`onChange`). A tab's content is drawn only while it is open, so a page can load it then. */
+ *  (`onChange`). A tab's content is drawn only while it is open, so a page can load it then,
+ *  and drawn afresh each time: what should outlast a look at another tab, such as a draft, the page keeps. */
 export function Tabs({
   label,
   tabs,
@@ -108,7 +109,8 @@ export function Tabs({
         })}
       </div>
       {open && (
-        <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${current}`} tabIndex={0}>
+        // Its own key: what a person filled in under one tab is never taken for another's.
+        <div key={open.id} role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${current}`} tabIndex={0}>
           {open.content}
         </div>
       )}

@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { Given, Then, When } from "quickpickle";
 import { useState } from "react";
 import { expect } from "vitest";
-import { ActionForm, type ActionField } from "../src";
+import { ActionForm, Tabs, type ActionField } from "../src";
 import { begin, find, type DomWorld } from "./dom.steps";
 
 // ActionForm, with a form that uses every kind of field. What the page is told is pushed to the world's reports.
@@ -96,6 +96,24 @@ import { begin, find, type DomWorld } from "./dom.steps";
       </>
     );
   }
+  function TwoForms() {
+    const [tab, setTab] = useState("one");
+    const form = (name: string) => (
+      <ActionForm
+        title={`Form ${name}`}
+        start={{ pick: `${name} tray` }}
+        fields={[{ name: "pick", label: "Pick" }]}
+        submit="Go"
+        onSubmit={async () => undefined}
+        onRefused={() => undefined}
+      />
+    );
+    const tabs = ["one", "two"].map((id) => ({ id, label: `Tab ${id}`, content: form(id) }));
+    return <Tabs value={tab} onChange={setTab} tabs={tabs} />;
+  }
+  Given("a form under each of two tabs", (world: DomWorld) => {
+    begin(world).elements.push(<TwoForms key="t" />);
+  });
   Given("a form whose only choice changes from {string} to {string}", (world: DomWorld, from: string, to: string) => {
     begin(world).elements.push(
       <Changing key="c" from={from.split(", ")} to={to.split(", ")} sent={(p) => world.reports.push(`sent ${p}`)} />,
