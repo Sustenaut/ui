@@ -2,15 +2,7 @@
 // question before it goes on, and wait. The description says what is asked, never who may do it or
 // what then happens: those stay in the page's own code (`blocked`, `onSubmit`).
 import { useEffect, useState, type ComponentProps, type ReactElement, type ReactNode } from "react";
-import {
-  Controller,
-  useForm,
-  type Control,
-  type DefaultValues,
-  type FieldValues,
-  type Path,
-  type PathValue,
-} from "react-hook-form";
+import { Controller, useForm, type Control, type DefaultValues, type FieldValues, type Path } from "react-hook-form";
 import { Button, Callout } from "../components/basics";
 import { ConfirmDialog } from "../components/Dialog";
 import { Field, FormSection } from "../components/Form";
@@ -33,6 +25,8 @@ type Asked<T extends FieldValues> = {
 export type ActionField<T extends FieldValues> = Asked<T> &
   (
     | { kind?: "text" | "email" | "lines"; placeholder?: string }
+    /** A whole number, `min` and `max` included; null while it is empty. */
+    | { kind: "number"; min: number; max: number }
     /** One of a list; an optional one offers `none` first. */
     | { kind: "choice"; options: ActionOption[]; none?: string }
     /** Any number of a list: the value is the array of those chosen. */
@@ -45,12 +39,14 @@ export type ActionFormText = {
   missing: string;
   noneChosen: string;
   noEmail: string;
+  outside: (min: number, max: number) => string;
   choose: string;
 };
 const english: ActionFormText = {
   missing: "Fill this in.",
   noneChosen: "Choose at least one.",
   noEmail: "This is not an email address.",
+  outside: (min, max) => `Give a whole number from ${min} to ${max}.`,
   choose: "Choose one",
 };
 
@@ -61,29 +57,29 @@ const listed = (options: ActionOption[]) => options.map((o) => (typeof o === "st
 const empty = (value: unknown) =>
   value === undefined || value === null || value === "" || (Array.isArray(value) && value.length === 0);
 
-/** One of a list. A choice the list no longer offers, since another field changed it, is dropped. */
+/** One of a list. A choice the list no longer offers, since another field changed it, is dropped:
+ *  the person chooses again, and nothing is chosen for them. */
 function Choice({
   value,
   onChange,
   options,
-  first,
+  none,
   ...rest
 }: Omit<ComponentProps<"select">, "value" | "onChange"> & {
   value: string;
   onChange: (value: string) => void;
   options: ActionOption[];
-  /** The words of the empty choice; none is offered without them. */
-  first?: string;
+  /** The words of the empty choice. */
+  none: string;
 }) {
   const all = listed(options);
-  const offered = all.some((o) => o.value === value) || (first !== undefined && value === "");
-  const instead = first === undefined ? (all[0]?.value ?? "") : "";
+  const offered = all.some((o) => o.value === value);
   useEffect(() => {
-    if (!offered && value !== instead) onChange(instead);
-  }, [offered, value, instead, onChange]);
+    if (!offered && value !== "") onChange("");
+  }, [offered, value, onChange]);
   return (
-    <select {...rest} value={offered ? value : instead} onChange={(e) => onChange(e.target.value)}>
-      {first !== undefined && <option value="">{first}</option>}
+    <select {...rest} value={offered ? value : ""} onChange={(e) => onChange(e.target.value)}>
+      {(!rest["aria-required"] || !offered) && <option value="">{none}</option>}
       {all.map((o) => (
         <option key={o.value} value={o.value}>
           {o.label}
@@ -96,19 +92,18 @@ function Choice({
 function Drawn<T extends FieldValues>({
   field: f,
   control,
-  starts,
   text,
 }: {
   field: ActionField<T>;
   control: Control<T>;
-  /** The field's value when the form opens: a choice that starts empty offers "Choose one". */
-  starts: unknown;
   text: ActionFormText;
 }) {
   const wrong = (value: unknown, values: T) => {
     const said = typeof value === "string" ? value.trim() : value;
     if (empty(said)) return f.optional ? true : Array.isArray(said) ? text.noneChosen : text.missing;
     if (f.kind === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(said))) return text.noEmail;
+    if (f.kind === "number" && !(Number.isInteger(said) && Number(said) >= f.min && Number(said) <= f.max))
+      return text.outside(f.min, f.max);
     return f.check?.(said as never, values) ?? true;
   };
   return (
@@ -144,7 +139,17 @@ function Drawn<T extends FieldValues>({
                 value={value as string}
                 onChange={onChange}
                 options={f.options}
-                first={f.optional ? (f.none ?? "") : starts === "" ? text.choose : undefined}
+                none={f.optional ? (f.none ?? "") : text.choose}
+              />
+            ) : f.kind === "number" ? (
+              <input
+                {...input}
+                type="number"
+                inputMode="numeric"
+                min={f.min}
+                max={f.max}
+                value={(value as number | null) ?? ""}
+                onChange={(e) => onChange(e.target.value === "" ? null : Number(e.target.value))}
               />
             ) : f.kind === "lines" ? (
               <textarea rows={3} placeholder={f.placeholder} {...typed} />
@@ -177,7 +182,7 @@ export function ActionForm<T extends FieldValues>({
 }: {
   title: string;
   help?: ReactNode;
-  /** Every field's value when the form opens. */
+  /** Every field's value when the form opens. Read once: when it changes later, give the form a `key` that changes too. */
   start: T;
   /** What it asks; a function when that depends on what is filled in so far. */
   fields: ActionField<T>[] | ((values: T) => ActionField<T>[]);
@@ -232,13 +237,7 @@ export function ActionForm<T extends FieldValues>({
       >
         <FormSection legend={title} hint={help}>
           {all.map((field) => (
-            <Drawn
-              key={field.name}
-              field={field}
-              control={control}
-              starts={start[field.name] as PathValue<T, Path<T>>}
-              text={words}
-            />
+            <Drawn key={field.name} field={field} control={control} text={words} />
           ))}
           {wrong && <Callout tone="danger">{wrong}</Callout>}
           <span>
@@ -257,8 +256,8 @@ export function ActionForm<T extends FieldValues>({
         onCancel={() => setAsked(undefined)}
       >
         <ul className="m-0 flex flex-col gap-1 pl-5">
-          {question?.lines.map((line) => (
-            <li key={line}>{line}</li>
+          {question?.lines.map((line, i) => (
+            <li key={i}>{line}</li>
           ))}
         </ul>
         {question?.note && <p className="m-0 text-sm text-muted">{question.note}</p>}

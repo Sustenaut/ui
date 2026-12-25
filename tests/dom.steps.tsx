@@ -106,6 +106,12 @@ export function find(world: DomWorld, kind: string, name: string): HTMLElement {
     expect(ids.map((id) => document.getElementById(id)?.textContent).join(" ")).toBe(text);
   });
 
+  Then("the {word} {string} is busy", (world: DomWorld, kind: string, name: string) => {
+    expect(find(world, kind, name).querySelector("[data-busy]")).not.toBeNull();
+  });
+  Then("the {word} {string} is not busy", (world: DomWorld, kind: string, name: string) => {
+    expect(find(world, kind, name).querySelector("[data-busy]")).toBeNull();
+  });
   Then("the {word} {string} is focused", (world: DomWorld, kind: string, name: string) => {
     expect(document.activeElement).toBe(find(world, kind, name));
   });

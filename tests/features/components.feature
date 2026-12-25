@@ -419,6 +419,17 @@ Feature: Sustenaut's React components, drawn in jsdom
       Then the result is "c"
       And the tab "Third" is focused
 
+  Rule: Tabs whose content is being read
+
+    Scenario: A tab turns a spinner while its content is read, and keeps its name
+      Given a Tabs with:
+        """
+        {"value": "a", "tabs": [{"id": "a", "label": "First", "content": "one", "busy": false}, {"id": "b", "label": "Second", "content": "two", "busy": true}]}
+        """
+      When it is drawn
+      Then the tab "First" is not busy
+      And the tab "Second" is busy
+
   Rule: Tabs without a known value
 
     Scenario: Tabs opens the first tab when the value names none

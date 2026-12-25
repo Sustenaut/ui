@@ -58,7 +58,7 @@ https://plan.sustenaut.eu/components, or locally after `make planning` in busine
 | `MultiChoiceField` | Pick any number of a few options shown as large buttons (checkboxes) |
 | `CheckboxField` | A yes-or-no answer |
 | `TableField`, `CellInput` | Editable rows of typed cells (text, number, whole number, date, yes/no, choice), adding and removing rows; one cell's input |
-| `Tabs` | Content in tabs, one panel at a time, moved between with the arrow keys |
+| `Tabs` | Content in tabs, one panel at a time, moved between with the arrow keys; a tab can show that its content is being read (`busy`) |
 | `LocaleMenu` | Choose the page's language: the current flag opens a list of flags with each language's own name |
 | `Distribution` | How many picked each option, as a small bar chart |
 | `PageHeading` | A page's title, introduction and actions |
@@ -159,8 +159,8 @@ the page's own code:
 />
 ```
 
-A field is a line of `text`, an `email`, `lines` of text, a `choice`, `choices`
-or the page's `own` input. `fields` may be a function of what is filled in so
+A field is a line of `text`, an `email`, `lines` of text, a whole `number`, a
+`choice`, `choices` or the page's `own` input. `fields` may be a function of what is filled in so
 far. Every field must be filled in unless it is `optional`; `check` says what
 else is wrong, at a field or of the form as a whole. A new kind belongs here
 once two forms need it; until then the one that does draws its `own`.
