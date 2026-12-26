@@ -11,7 +11,7 @@ export function Spinner({ label = "In progress", className }: { label?: string; 
       role="progressbar"
       aria-label={label}
       className={cn(
-        "inline-block size-4 animate-spin rounded-full border-2 border-rule border-t-primary motion-reduce:[animation-duration:4s]",
+        "inline-block size-4 shrink-0 animate-spin rounded-full border-2 border-rule border-t-primary motion-reduce:[animation-duration:4s]",
         className,
       )}
     />

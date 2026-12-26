@@ -116,6 +116,26 @@ Feature: Pages with levels, long lists and questions to confirm
       When the person presses "Escape a" on the dialog "Save these changes?", which the page is not told of
       Then there is a dialog "Save these changes?"
 
+    Scenario: While busy, a spinner says what is being done, and the dialog keeps the focus
+      Given a confirm dialog "Save these changes?" that is open and busy with "Saving them"
+      When it is drawn
+      Then there is a progressbar "Saving them"
+      And the page shows "Saving them"
+      And the dialog "Save these changes?" is focused
+      When the person presses Tab on the dialog "Save these changes?"
+      Then the dialog "Save these changes?" is focused
+
+    Scenario: While busy with what can be stopped, Cancel and Escape work
+      Given a confirm dialog "Save these changes?" that is open and busy with "Saving them", which can be stopped
+      When it is drawn
+      Then the button "Confirm and apply" has "disabled" set to "true"
+      When the person presses Shift+Tab on the dialog "Save these changes?"
+      Then the button "Cancel" is focused
+      When the person clicks the button "Cancel"
+      Then the result is "cancelled"
+      When the person presses "Escape" on the dialog "Save these changes?"
+      Then the result is "cancelled"
+
     Scenario: A closed dialog draws nothing
       Given a confirm dialog "Save these changes?" that is closed
       When it is drawn

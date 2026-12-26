@@ -1,4 +1,4 @@
-import { screen, waitFor } from "@testing-library/react";
+import { act, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Given, Then, When } from "quickpickle";
 import { useState } from "react";
@@ -47,7 +47,11 @@ import { begin, find, type DomWorld } from "./dom.steps";
     },
     { name: "notes", kind: "lines", label: "Notes", optional: true },
   ];
-  const book = (world: DomWorld, more: { blocked?: string; refused?: string } = {}) => {
+  let end: (how: string) => void;
+  const book = (
+    world: DomWorld,
+    more: { blocked?: string; refused?: string; slow?: boolean; stopping?: string } = {},
+  ) => {
     begin(world).elements.push(
       <ActionForm
         key={world.elements.length}
@@ -63,8 +67,16 @@ import { begin, find, type DomWorld } from "./dom.steps";
           lines: [`${who} gets it, in ${light.join(", ")}.`, "It is watered.", "It is watered."],
           note: "It can be brought back at any time.",
           confirm: "Yes, book it",
+          ...(more.stopping && { doing: "Booking it", stopping: more.stopping }),
         })}
-        onSubmit={async ({ who, tray, light, pots, days }) => {
+        onSubmit={async ({ who, tray, light, pots, days }, signal) => {
+          if (more.slow) {
+            const how = await new Promise<string>((done) => (end = done));
+            if (how === "could not be undone") throw new Error("too late");
+            if (signal.aborted) world.reports.push(how === "is undone" ? "undone" : "stopped");
+            if (how === "stops at once") signal.throwIfAborted();
+            if (signal.aborted) return;
+          }
           if (more.refused) throw new Error(more.refused);
           world.reports.push(`sent ${who} ${tray} ${light.join("+")} ${pots} ${days}`);
         }}
@@ -75,6 +87,13 @@ import { begin, find, type DomWorld } from "./dom.steps";
   Given("the form for booking a tray", (world: DomWorld) => book(world));
   Given("the form for booking a tray, which is refused with {string}", (world: DomWorld, refused) =>
     book(world, { refused }),
+  );
+  Given("the form for booking a tray, which takes its time", (world: DomWorld) => book(world, { slow: true }));
+  Given("the form for booking a tray, which takes its time and can be stopped", (world: DomWorld) =>
+    book(world, { slow: true, stopping: "Taking it back" }),
+  );
+  When(/^the booking (ends|is undone|stops at once|could not be undone)$/, (_: DomWorld, how: string) =>
+    act(async () => end(how)),
   );
   Given("the form for booking a tray, blocked because {string}", (world: DomWorld, blocked) =>
     book(world, { blocked }),

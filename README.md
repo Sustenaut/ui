@@ -162,7 +162,14 @@ the page's own code:
 A field is a line of `text`, an `email`, `lines` of text, a whole `number`, a
 `choice`, `choices` or the page's `own` input. `fields` may be a function of what is filled in so
 far. Every field must be filled in unless it is `optional`; `check` says what
-else is wrong, at a field or of the form as a whole. A new kind belongs here
+else is wrong, at a field or of the form as a whole.
+
+While `onSubmit` goes on, the question shows a spinner with its `doing` words.
+Give the question `stopping` words too when the action can be stopped: Cancel
+then aborts the `signal` that is `onSubmit`'s second argument, and the question
+closes once `onSubmit` has undone what it had begun and settled.
+
+A new kind belongs here
 once two forms need it; until then the one that does draws its `own`.
 
 ## JSON Forms

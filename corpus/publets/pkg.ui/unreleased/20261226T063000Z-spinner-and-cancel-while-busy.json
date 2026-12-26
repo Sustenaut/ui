@@ -1,0 +1,4 @@
+{
+  "category": "added",
+  "change": "While what was confirmed is being done, `ConfirmDialog` and `ActionForm` show a spinner with words for it (`doing`), and Cancel can stop it: `stoppable` on the dialog, `stopping` in the form's question, which aborts the `signal` that `onSubmit` now gets"
+}

@@ -1,7 +1,7 @@
 // A form for one action, described by the page and drawn here: always the same layout, errors,
 // question before it goes on, and wait. The description says what is asked, never who may do it or
 // what then happens: those stay in the page's own code (`blocked`, `onSubmit`).
-import { useEffect, useState, type ComponentProps, type ReactElement, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ComponentProps, type ReactElement, type ReactNode } from "react";
 import { Controller, useForm, type Control, type DefaultValues, type FieldValues, type Path } from "react-hook-form";
 import { Button, Callout } from "../components/basics";
 import { ConfirmDialog } from "../components/Dialog";
@@ -41,6 +41,8 @@ export type ActionFormText = {
   noEmail: string;
   outside: (min: number, max: number) => string;
   choose: string;
+  /** Beside the spinner while it goes on, when the question has no words of its own. */
+  doing: string;
 };
 const english: ActionFormText = {
   missing: "Fill this in.",
@@ -48,10 +50,21 @@ const english: ActionFormText = {
   noEmail: "This is not an email address.",
   outside: (min, max) => `Give a whole number from ${min} to ${max}.`,
   choose: "Choose one",
+  doing: "In progress",
 };
 
 /** What the person is asked before the form goes on. */
-export type ActionQuestion = { title: string; lines: string[]; note?: ReactNode; confirm: string };
+export type ActionQuestion = {
+  title: string;
+  lines: string[];
+  note?: ReactNode;
+  confirm: string;
+  /** Beside the spinner once it is confirmed, e.g. "Opening the window". */
+  doing?: string;
+  /** Beside the spinner once it is cancelled while it goes on, e.g. "Closing it again". Without it,
+   *  what was confirmed can't be stopped, and Cancel waits. */
+  stopping?: string;
+};
 
 const listed = (options: ActionOption[]) => options.map((o) => (typeof o === "string" ? { value: o, label: o } : o));
 const empty = (value: unknown) =>
@@ -168,7 +181,9 @@ function Drawn<T extends FieldValues>({
 /** A form for one action. Its button says why while the page has it `blocked`; pressed too early, the
  *  form names what is missing, field by field. With `ask`, a question lists what will happen and only
  *  its confirmation goes on. It waits for `onSubmit`, then starts afresh; when `onSubmit` rejects,
- *  the page is told and everything filled in stays. */
+ *  the page is told and everything filled in stays. With the question's `stopping`, Cancel still works
+ *  while it goes on: it aborts the `signal` that `onSubmit` was given, and the question stays until
+ *  `onSubmit` settles, so that the page can undo what it had begun. What was filled in stays then too. */
 export function ActionForm<T extends FieldValues>({
   title,
   help,
@@ -195,26 +210,32 @@ export function ActionForm<T extends FieldValues>({
   /** What is wrong with the values together, once each is right by itself. */
   check?: (values: T) => string | undefined;
   ask?: (values: T) => ActionQuestion;
-  onSubmit: (values: T) => Promise<void>;
+  /** Does it. Once `signal` is aborted, it stops, undoes what it had begun and then resolves, or
+   *  rejects with the reason it could not. */
+  onSubmit: (values: T, signal: AbortSignal) => Promise<void>;
   onRefused: (e: unknown) => void;
   text?: Partial<ActionFormText>;
 }) {
   const { control, handleSubmit, reset, watch } = useForm<T>({ defaultValues: start as DefaultValues<T> });
   const [asked, setAsked] = useState<T>();
   const [busy, setBusy] = useState(false);
+  const running = useRef<AbortController>(null);
+  const [stopping, setStopping] = useState(false);
   const [wrong, setWrong] = useState<string>();
   const words = { ...english, ...text };
   const now = watch();
   const all = typeof fields === "function" ? fields(now) : fields;
   const go = async (values: T) => {
+    const { signal } = (running.current = new AbortController());
     setBusy(true);
     try {
-      await onSubmit(values);
-      reset();
+      await onSubmit(values, signal);
+      if (!signal.aborted) reset();
     } catch (e) {
-      onRefused(e);
+      if (!signal.aborted || e !== signal.reason) onRefused(e);
     } finally {
       setBusy(false);
+      setStopping(false);
       setAsked(undefined);
     }
   };
@@ -229,6 +250,11 @@ export function ActionForm<T extends FieldValues>({
     else void go(values);
   };
   const question = asked && ask?.(asked);
+  const cancel = () => {
+    if (!busy) return setAsked(undefined);
+    setStopping(true);
+    running.current?.abort();
+  };
   return (
     <>
       <form
@@ -254,10 +280,12 @@ export function ActionForm<T extends FieldValues>({
         title={question?.title}
         confirm={question?.confirm ?? ""}
         busy={busy}
+        doing={(stopping ? question?.stopping : question?.doing) ?? words.doing}
+        stoppable={question?.stopping !== undefined && !stopping}
         onConfirm={() => void go(asked!)}
-        onCancel={() => setAsked(undefined)}
+        onCancel={cancel}
       >
-        <ul className="m-0 flex flex-col gap-1 pl-5">
+        <ul className="m-0 flex list-disc flex-col gap-1 pl-5">
           {question?.lines.map((line, i) => (
             <li key={i}>{line}</li>
           ))}
