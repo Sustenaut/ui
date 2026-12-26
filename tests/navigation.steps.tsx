@@ -57,12 +57,14 @@ import { begin, find, type DomWorld } from "./dom.steps";
     begin(world).elements.push(<DotMatrix key={world.elements.length} columns={columns} rows={[]} />);
   });
 
-  const dialog = (world: DomWorld, title: string, open: boolean, busy = false) =>
+  const dialog = (world: DomWorld, title: string, open: boolean, busy = false, doing?: string, stoppable?: boolean) =>
     begin(world).elements.push(
       <ConfirmDialog
         key={world.elements.length}
         open={open}
         busy={busy}
+        doing={doing}
+        stoppable={stoppable}
         title={title}
         confirm="Confirm and apply"
         onConfirm={() => world.reports.push("confirmed")}
@@ -74,6 +76,13 @@ import { begin, find, type DomWorld } from "./dom.steps";
   Given("a confirm dialog {string} that is open", (world: DomWorld, title: string) => dialog(world, title, true));
   Given("a confirm dialog {string} that is open and busy", (world: DomWorld, title: string) =>
     dialog(world, title, true, true),
+  );
+  Given("a confirm dialog {string} that is open and busy with {string}", (world: DomWorld, title: string, doing) =>
+    dialog(world, title, true, true, doing),
+  );
+  Given(
+    "a confirm dialog {string} that is open and busy with {string}, which can be stopped",
+    (world: DomWorld, title: string, doing: string) => dialog(world, title, true, true, doing, true),
   );
   Given("a confirm dialog {string} that is closed", (world: DomWorld, title: string) => dialog(world, title, false));
 

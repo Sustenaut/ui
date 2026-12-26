@@ -130,6 +130,39 @@ Feature: A form for one action, described by the page
       Then the page was told "refused: no tray left"
       And the textbox "Who" has "value" set to "kaja@x.eu"
 
+    Scenario: While it goes on, a spinner says so, and Cancel waits when it can't be stopped
+      Given the form for booking a tray, which takes its time
+      When it is drawn
+      And they fill in "kaja@x.eu", "large" and "sun"
+      And they press "Book"
+      And they press "Yes, book it"
+      Then there is a progressbar "In progress"
+      And the button "Cancel" has "disabled" set to "true"
+      When the booking ends
+      Then it booked "kaja@x.eu large sun 2 3"
+
+    Scenario Outline: Cancelled while it goes on, the question stays until that is undone: <ends>
+      Given the form for booking a tray, which takes its time and can be stopped
+      When it is drawn
+      And they fill in "kaja@x.eu", "large" and "sun"
+      And they press "Book"
+      And they press "Yes, book it"
+      Then there is a progressbar "Booking it"
+      When they press "Cancel"
+      Then there is a progressbar "Taking it back"
+      And the button "Cancel" has "disabled" set to "true"
+      And there is a dialog "Book a large tray?"
+      When the booking <ends>
+      Then the page was told "<told>"
+      And the page has 0 elements of the role "dialog"
+      And the textbox "Who" has "value" set to "kaja@x.eu"
+
+      Examples:
+        | ends                | told               |
+        | is undone           | undone             |
+        | stops at once       | stopped            |
+        | could not be undone | refused: too late  |
+
     Scenario: A form with nothing to ask goes on at once
       Given a form whose only choice changes from "one, two" to "three, four"
       When it is drawn
