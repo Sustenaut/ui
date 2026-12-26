@@ -2,7 +2,7 @@
   "claims": {
     "identity": {
       "class": "archival",
-      "content": "ui 0.1.8 is released as v0.1.8 from commit 6bd729907740cbde157bc8231d8e8ed97b06d455.",
+      "content": "ui 0.1.9 is released as v0.1.9 from commit e77a44f36290a34256ab2c6a32e2be90576dd0a7.",
       "data": {
         "columns": [
           {
@@ -27,25 +27,25 @@
         "rows": [
           [
             "ui",
-            "0.1.8",
+            "0.1.9",
             "",
             "",
-            "v0.1.8",
-            "6bd729907740cbde157bc8231d8e8ed97b06d455"
+            "v0.1.9",
+            "e77a44f36290a34256ab2c6a32e2be90576dd0a7"
           ]
         ]
       },
-      "scope": "the published release v0.1.8 of ui",
+      "scope": "the published release v0.1.9 of ui",
       "sources": [
         {
           "ref": "ui",
-          "revision": "6bd729907740cbde157bc8231d8e8ed97b06d455"
+          "revision": "e77a44f36290a34256ab2c6a32e2be90576dd0a7"
         }
       ]
     },
     "release": {
       "class": "archival",
-      "content": "ui 0.1.8 was released on 2026-12-25 from commit 6bd729907740cbde157bc8231d8e8ed97b06d455 with these changes.",
+      "content": "ui 0.1.9 was released on 2026-12-26 from commit e77a44f36290a34256ab2c6a32e2be90576dd0a7 with these changes.",
       "data": {
         "columns": [
           {
@@ -57,45 +57,25 @@
         ],
         "rows": [
           [
-            "fixed",
-            "ConsoleFrame on a phone: Escape closes the open sidebar, its button says whether it is open, and a window made narrow counts as a phone at once. BarPanel's panel is named by its button"
-          ],
-          [
             "added",
-            "For apps drawn in the console: OutLink, LinkCard (a card pressed anywhere on it), Spinner, PausedNotice with a countdown and pauseEnd, DangerAction, DarkModeSwitch, a Button's `why` (the reason it can't be pressed, for the keyboard and a screen reader too) and a Callout's `details`"
-          ],
-          [
-            "added",
-            "ActionForm: a whole form for one action, which the page describes (fields, checks, the question before it goes on) and the library draws"
-          ],
-          [
-            "internal",
-            "Update npm packages within their ranges"
-          ],
-          [
-            "added",
-            "ActionForm asks for whole numbers (`number`); a required choice that is no longer offered is made again instead of becoming the first; a tab can show that its content is being read (`busy`)"
-          ],
-          [
-            "fixed",
-            "Tabs: what is filled in under one tab no longer carries over to another's"
+            "While what was confirmed is being done, `ConfirmDialog` and `ActionForm` show a spinner with words for it (`doing`), and Cancel can stop it: `stoppable` on the dialog, `stopping` in the form's question, which aborts the `signal` that `onSubmit` now gets"
           ]
         ]
       },
       "depends": [
         "#identity"
       ],
-      "scope": "the published release v0.1.8 of ui",
+      "scope": "the published release v0.1.9 of ui",
       "sources": [
         {
           "ref": "ui",
-          "revision": "6bd729907740cbde157bc8231d8e8ed97b06d455"
+          "revision": "e77a44f36290a34256ab2c6a32e2be90576dd0a7"
         }
       ]
     },
     "security": {
       "class": "archival",
-      "content": "ui 0.1.8 passed these security checks before release on 2026-12-25.",
+      "content": "ui 0.1.9 passed these security checks before release on 2026-12-26.",
       "data": {
         "columns": [
           {
@@ -127,44 +107,44 @@
             "approval",
             "",
             "",
-            "https://github.com/Sustenaut/release-controlplane/actions/runs/51795444598"
+            "https://github.com/Sustenaut/release-controlplane/actions/runs/51911348380"
           ],
           [
             "approval",
             "approved_plan",
             "",
             "",
-            "5ff44caab197a52aa1c3eda5d8bd1e75f7a755d000f63fffc3b1d5982ed725ce"
+            "3d7803a60879356c82ae19a80151a0cce0230ce51e30f0e9e47e4beaf8a8095e"
           ],
           [
             "approval",
             "approved_sha",
             "",
             "",
-            "6bd729907740cbde157bc8231d8e8ed97b06d455"
+            "e77a44f36290a34256ab2c6a32e2be90576dd0a7"
           ],
           [
             "approval",
             "cut_sha",
             "",
             "",
-            "6bd729907740cbde157bc8231d8e8ed97b06d455"
+            "e77a44f36290a34256ab2c6a32e2be90576dd0a7"
           ]
         ]
       },
       "depends": [
         "#identity"
       ],
-      "scope": "the published release v0.1.8 of ui",
+      "scope": "the published release v0.1.9 of ui",
       "sources": [
         {
           "ref": "ui",
-          "revision": "6bd729907740cbde157bc8231d8e8ed97b06d455"
+          "revision": "e77a44f36290a34256ab2c6a32e2be90576dd0a7"
         }
       ]
     }
   },
-  "created": "2026-12-25T00:00:00Z",
+  "created": "2026-12-26T00:00:00Z",
   "sections": [
     {
       "heading": "Identity",
